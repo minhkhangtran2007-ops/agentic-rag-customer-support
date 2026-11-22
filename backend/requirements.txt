@@ -1,0 +1,19 @@
+# Phiên bản Python: 3.12
+# Các thư viện bên thứ ba được backend/, scripts/ và evaluation/ sử dụng trực tiếp.
+
+# Máy chủ web và kiểm tra dữ liệu
+fastapi>=0.115,<1.0
+slowapi>=0.1.9,<1.0
+loguru>=0.7.3,<1.0
+uvicorn[standard]>=0.30,<1.0
+pydantic>=2.9,<3.0
+pydantic-settings>=2.6,<3.0
+python-dotenv>=1.0,<2.0
+
+# Mô hình ngôn ngữ lớn, cơ sở dữ liệu vector và bộ nhớ đệm
+groq>=0.11,<1.0
+supabase>=2.10,<3.0
+sentence-transformers>=3.3,<6.0
+
+# Tiện ích xử lý dữ liệu và đánh giá
+pandas>=2.2,<3.0

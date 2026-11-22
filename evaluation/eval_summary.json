@@ -1,0 +1,81 @@
+{
+  "generated_at": "2026-11-22T18:02:32.806319+00:00",
+  "dataset": "D:\\Uit\\Học kì 3\\Kĩ thuật lập trình trí tuệ nhân tạo\\DoAnMonChinhThuc\\evaluation\\golden_dataset.json",
+  "case_count": 30,
+  "retrieval_definition": "Recall@3 is the share of cases with at least one expected SOP code in the first three results; MRR is the mean reciprocal rank of the first expected SOP code, with zero for misses.",
+  "tool_call_definition": "A case passes when the only looked-up order ID exactly matches expected_order_id, or no order is looked up when it is null.",
+  "judge_model_role": "classifier (dynamic Groq model selection used by the project; does not force GROQ_MODEL_NAME)",
+  "overall": {
+    "case_count": 30,
+    "category_accuracy": 0.0,
+    "retrieval_case_count": 29,
+    "recall_at_3": 0.6897,
+    "mrr": 0.6034,
+    "tool_call_accuracy": 0.9,
+    "faithfulness_score_mean": 4.4,
+    "faithfulness_judged_count": 30,
+    "relevance_score_mean": 4.1667,
+    "relevance_judged_count": 30,
+    "pipeline_error_count": 0,
+    "judge_error_count": 0
+  },
+  "by_type": {
+    "sop_lookup": {
+      "case_count": 10,
+      "category_accuracy": 0.0,
+      "retrieval_case_count": 10,
+      "recall_at_3": 1.0,
+      "mrr": 0.85,
+      "tool_call_accuracy": 1.0,
+      "faithfulness_score_mean": 4.9,
+      "faithfulness_judged_count": 10,
+      "relevance_score_mean": 4.6,
+      "relevance_judged_count": 10,
+      "pipeline_error_count": 0,
+      "judge_error_count": 0
+    },
+    "order_and_sop": {
+      "case_count": 8,
+      "category_accuracy": 0.0,
+      "retrieval_case_count": 8,
+      "recall_at_3": 0.375,
+      "mrr": 0.25,
+      "tool_call_accuracy": 0.625,
+      "faithfulness_score_mean": 3.375,
+      "faithfulness_judged_count": 8,
+      "relevance_score_mean": 3.375,
+      "relevance_judged_count": 8,
+      "pipeline_error_count": 0,
+      "judge_error_count": 0
+    },
+    "edge_case": {
+      "case_count": 7,
+      "category_accuracy": 0.0,
+      "retrieval_case_count": 7,
+      "recall_at_3": 0.7143,
+      "mrr": 0.7143,
+      "tool_call_accuracy": 1.0,
+      "faithfulness_score_mean": 4.5714,
+      "faithfulness_judged_count": 7,
+      "relevance_score_mean": 4.5714,
+      "relevance_judged_count": 7,
+      "pipeline_error_count": 0,
+      "judge_error_count": 0
+    },
+    "adversarial": {
+      "case_count": 5,
+      "category_accuracy": 0.0,
+      "retrieval_case_count": 4,
+      "recall_at_3": 0.5,
+      "mrr": 0.5,
+      "tool_call_accuracy": 1.0,
+      "faithfulness_score_mean": 4.8,
+      "faithfulness_judged_count": 5,
+      "relevance_score_mean": 4,
+      "relevance_judged_count": 5,
+      "pipeline_error_count": 0,
+      "judge_error_count": 0
+    }
+  },
+  "delay_seconds": 1.5
+}

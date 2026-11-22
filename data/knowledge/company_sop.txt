@@ -1,0 +1,34 @@
+================================================================================
+CẨM NANG QUY TRÌNH CHĂM SÓC KHÁCH HÀNG & XỬ LÝ KHIẾU NẠI E-COMMERCE (SOP-2026)
+Mã tài liệu: SOP-CSKH-2026-v3 | Ngày ban hành: 01/01/2026 | Cấp độ: Nội bộ
+================================================================================
+
+[DANH MỤC: RETURN_REFUND]
+Mã điều khoản: SOP-RETURN-01
+Tên quy định: Đổi trả và hoàn tiền trong vòng 7 ngày
+Mức độ ưu tiên: MEDIUM
+Nội dung: Khách hàng được yêu cầu đổi hoặc trả sản phẩm trong vòng 7 ngày kể từ ngày nhận hàng. Sản phẩm gửi đổi trả phải còn nguyên tem mác, chưa qua sử dụng, không bị giặt, sửa chữa hoặc làm hư hỏng do quá trình bảo quản sau khi nhận. Nhân viên cần hỏi mã đơn hàng, ngày nhận hàng, sản phẩm cần xử lý và lý do đổi trả; đồng thời hướng dẫn khách gửi hình ảnh tình trạng sản phẩm và tem mác để kiểm tra ban đầu. Chỉ xác nhận đủ điều kiện sau khi bộ phận phụ trách đối chiếu tình trạng thực tế với đơn hàng. Nếu khách đáp ứng điều kiện về thời hạn và tem mác, hướng dẫn khách cách gửi sản phẩm và theo dõi yêu cầu đến khi hoàn tất. Nếu quá 7 ngày, tem mác không còn nguyên hoặc tình trạng hàng chưa rõ, không tự cam kết chấp nhận đổi trả hay hoàn tiền; hãy ghi nhận thông tin, giải thích rằng yêu cầu cần được kiểm tra và chuyển bộ phận phụ trách xác nhận. Chính sách này áp dụng cho đổi size, đổi màu hoặc trả hàng theo nhu cầu khi không có lỗi vận chuyển được xác nhận. Không tự suy diễn phí vận chuyển, thời gian hoàn tiền, ngoại lệ hoặc quyền lợi khác nếu nội dung SOP và phê duyệt nội bộ chưa nêu rõ.
+
+[DANH MỤC: PRODUCT_QUALITY]
+Mã điều khoản: SOP-DAMAGE-01
+Tên quy định: Xử lý hàng hư hỏng hoặc vỡ nát do vận chuyển
+Mức độ ưu tiên: HIGH
+Nội dung: Khi khách báo sản phẩm bị vỡ, nứt, hư hỏng nặng hoặc không thể sử dụng do quá trình vận chuyển, trước tiên xin lỗi chân thành và ghi nhận sự bất tiện. Hỏi mã đơn hàng, thời điểm nhận hàng và đề nghị khách gửi ảnh hoặc video thể hiện sản phẩm, bao bì và tình trạng kiện hàng để xác minh sự cố. Với trường hợp xác nhận hàng hư hỏng hoặc vỡ nát do vận chuyển, phương án ưu tiên là đổi mới 1-1 miễn phí hoàn toàn; khách không phải trả phí vận chuyển cho việc đổi mới theo chính sách này. Nhân viên chủ động phối hợp kho và đơn vị giao nhận để tạo đơn thay thế, cập nhật tiến độ và thông báo cho khách sau khi xác nhận tồn kho cùng thông tin giao hàng. Nếu khách cần gấp và địa chỉ ở nội thành, có thể hỗ trợ giao hỏa tốc trong khoảng 2-4 giờ, nhưng phải kiểm tra khả năng phục vụ, tồn kho, địa chỉ và khung giờ thực tế trước khi xác nhận. Không hứa thời điểm giao chắc chắn khi chưa được bộ phận vận hành xác nhận. Nếu chưa đủ bằng chứng, chưa kết luận nguyên nhân hoặc không có tồn kho, xin lỗi khách, nêu rõ đang xác minh và chuyển bộ phận phụ trách quyết định phương án phù hợp; không yêu cầu khách chịu phí đổi trả thông thường cho trường hợp hư hỏng vận chuyển đã được xác nhận.
+
+[DANH MỤC: BILLING_INVOICE]
+Mã điều khoản: SOP-BILLING-01
+Tên quy định: Hóa đơn đỏ VAT và chiết khấu đơn hàng doanh nghiệp
+Mức độ ưu tiên: LOW
+Nội dung: Shop hỗ trợ xuất hóa đơn đỏ VAT điện tử cho đơn hàng theo yêu cầu của khách. Sau khi nhận đủ thông tin hợp lệ, bộ phận kế toán xử lý và gửi hóa đơn điện tử trong vòng 24 giờ. Nhân viên cần hướng dẫn khách cung cấp mã đơn hàng, tên đơn vị hoặc cá nhân nhận hóa đơn, mã số thuế, địa chỉ đăng ký và địa chỉ email nhận hóa đơn; không yêu cầu khách gửi thông tin nhạy cảm ngoài phạm vi cần thiết. Trước khi xác nhận hoàn tất, kiểm tra dữ liệu hóa đơn có khớp thông tin khách cung cấp và đơn hàng hay không. Với đơn hàng doanh nghiệp hoặc mua số lượng lớn từ 20 sản phẩm trở lên trong cùng một đơn, khách được hưởng mức chiết khấu 10%. Cần xác minh số lượng sản phẩm và điều kiện đơn hàng trước khi thông báo áp dụng mức chiết khấu; không tự cộng dồn với chương trình khác nếu SOP chưa quy định. Nếu thông tin mã số thuế hoặc hóa đơn chưa đầy đủ, hướng dẫn khách bổ sung rồi mới chuyển kế toán xử lý. Nếu khách hỏi báo giá, chứng từ hoặc trường hợp không thuộc các điều kiện được nêu, ghi nhận yêu cầu và chuyển bộ phận kế toán hoặc kinh doanh kiểm tra. Không tự đặt thêm mức chiết khấu, thời gian xử lý, điều kiện thuế hoặc quyền lợi doanh nghiệp ngoài nội dung chính sách này.
+
+[DANH MỤC: SHIPPING]
+Mã điều khoản: SOP-SHIPPING-01
+Tên quy định: Giao nhận và kiểm tra hành trình đơn hàng
+Mức độ ưu tiên: MEDIUM
+Nội dung: Khi khách hỏi tình trạng giao hàng, nhân viên cần xác nhận mã đơn hàng, thông tin người nhận và số điện thoại phù hợp để tra cứu trên hệ thống. Kiểm tra trạng thái mới nhất, thời điểm cập nhật, đơn vị vận chuyển và mã vận đơn; sau đó cung cấp cho khách thông tin hành trình đã xác minh. Nếu đơn vẫn đang luân chuyển trong thời gian dự kiến, giải thích trạng thái ngắn gọn và hướng dẫn khách theo dõi cập nhật tiếp theo. Nếu đơn chậm so với ngày dự kiến, không khẳng định nguyên nhân khi chưa có dữ liệu; chủ động liên hệ đơn vị vận chuyển hoặc bộ phận kho để kiểm tra điểm dừng gần nhất và thời gian dự kiến mới. Trường hợp shipper đã gọi nhưng chưa giao, ghi nhận thời điểm gọi, số điện thoại liên hệ và địa chỉ nhận để phối hợp yêu cầu giao lại. Nếu không tìm thấy cập nhật, nghi ngờ thất lạc hoặc trạng thái bất thường kéo dài, mở yêu cầu tra soát và chuyển bộ phận vận hành theo dõi đến khi có kết quả. Thông báo cho khách rằng shop đang kiểm tra và sẽ cập nhật khi có thông tin xác nhận; không tự hứa giao hỏa tốc, hoàn tiền, bồi thường hoặc thời hạn xử lý nếu chưa có căn cứ trong SOP hay xác nhận từ bộ phận phụ trách.
+
+[DANH MỤC: SERVICE_ATTITUDE]
+Mã điều khoản: SOP-SERVICE-01
+Tên quy định: Tiếp nhận khiếu nại về thái độ phục vụ
+Mức độ ưu tiên: HIGH
+Nội dung: Áp dụng khi khách phản ánh nhân viên chăm sóc khách hàng, tư vấn viên hoặc shipper có lời nói thô lỗ, thiếu tôn trọng, giao tiếp không phù hợp hoặc chậm phản hồi gây bức xúc. Nhân viên tiếp nhận cần giữ thái độ bình tĩnh, lắng nghe đầy đủ, xin lỗi khách về trải nghiệm không tốt và không tranh cãi, đổ lỗi hay phủ nhận cảm nhận của khách. Ghi nhận mã đơn hàng nếu có, thời điểm xảy ra, kênh liên hệ, bộ phận hoặc người liên quan và nội dung khách phản ánh; chỉ thu thập thông tin cần thiết cho việc xác minh. Chuyển khiếu nại đến quản lý bộ phận hoặc nhóm phụ trách chất lượng dịch vụ để kiểm tra và xử lý theo quy trình nội bộ. Phản hồi khách bằng cách xác nhận shop đã ghi nhận và đang chuyển thông tin đến bộ phận chuyên trách; chỉ cập nhật kết luận sau khi xác minh. Không tự kết luận cá nhân có lỗi trước khi kiểm tra, không tiết lộ dữ liệu nhân sự và không hứa hình thức kỷ luật, quà tặng, voucher, bồi thường hoặc thời hạn xử lý nếu SOP chưa quy định. Nếu nội dung khách cung cấp chưa đủ để nhận diện sự việc, lịch sự xin thêm thông tin phù hợp và tiếp tục chuyển tiếp khi có dữ liệu cần thiết.

@@ -1,0 +1,1 @@
+"""Gom các router HTTP của API FastAPI theo miền chức năng."""

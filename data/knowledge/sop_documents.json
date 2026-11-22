@@ -1,0 +1,247 @@
+[
+  {
+    "id": "SOP_01",
+    "category": "van_chuyen",
+    "title": "Thời gian giao hàng tiêu chuẩn và cách tra cứu",
+    "content": "Áp dụng cho đơn hàng đã xác nhận thanh toán hoặc đã được duyệt COD. Nhân viên tra cứu bằng mã đơn hàng và đối chiếu tên, số điện thoại người nhận trước khi cung cấp hành trình; không yêu cầu khách gửi mật khẩu hay mã OTP. Thời gian dự kiến là 1–2 ngày làm việc tại nội thành, 2–4 ngày tại tỉnh đồng bằng và 3–6 ngày tại huyện đảo hoặc vùng sâu vùng xa, tính từ lúc bàn giao cho đơn vị vận chuyển. Chủ nhật và ngày lễ không tính là ngày làm việc. Đây là thời gian dự kiến, không phải cam kết giờ giao chính xác. Nếu trạng thái chưa đổi quá 48 giờ làm việc, tạo yêu cầu tra soát với mã vận đơn và báo khách trong vòng 1 ngày làm việc rằng yêu cầu đã được tiếp nhận. Nếu đơn bị chậm quá 3 ngày làm việc so với mốc tối đa, chuyển quản lý vận hành xác minh. Đơn đặt trước, hàng cồng kềnh và khu vực bị thiên tai có thể kéo dài thêm; cần báo rõ lý do đã xác minh. Không tự hứa hoàn tiền hay bồi thường khi chưa có kết quả tra soát.",
+    "keywords": ["thời gian giao", "tra cứu vận đơn", "ngày làm việc", "đơn chậm"]
+  },
+  {
+    "id": "SOP_02",
+    "category": "van_chuyen",
+    "title": "Phụ phí giao hàng vùng sâu, vùng xa",
+    "content": "Phí giao tiêu chuẩn được hiển thị ở bước đặt hàng và không được nhân viên tự sửa sau khi khách xác nhận. Với địa chỉ thuộc danh sách vùng sâu vùng xa do đơn vị vận chuyển công bố, có thể phát sinh phụ phí 30.000 đồng mỗi kiện; phụ phí phải được thông báo cho khách trước khi tạo vận đơn. Không áp dụng khoản phụ phí này chỉ dựa trên cảm nhận của nhân viên về địa chỉ. Nếu hệ thống chưa phân loại được địa bàn, yêu cầu bộ phận vận hành kiểm tra mã bưu chính trong vòng 1 ngày làm việc và tạm giữ đơn nếu khách chưa đồng ý phí bổ sung. Đơn nhiều kiện có thể tính phí cho từng kiện theo báo giá hãng vận chuyển; phải xác nhận tổng phí trước khi khách thanh toán. Thành viên Thường, VIP và Kim Cương đều chịu cùng phụ phí vùng sâu; quyền miễn phí vận chuyển theo chương trình riêng không tự động xóa phụ phí này, trừ khi điều khoản chương trình ghi rõ. Nếu khách từ chối phần phí mới, hỗ trợ hủy đơn trước khi bàn giao hàng và hoàn khoản đã thu theo phương thức ban đầu. Lưu lại lý do điều chỉnh và thông báo xác nhận bằng kênh chăm sóc khách hàng.",
+    "keywords": ["vùng sâu vùng xa", "phụ phí", "phí giao hàng", "mã bưu chính"]
+  },
+  {
+    "id": "SOP_03",
+    "category": "van_chuyen",
+    "title": "Đồng kiểm hàng hóa khi nhận",
+    "content": "Khách được đồng kiểm ngoại quan cùng nhân viên giao hàng trước khi ký nhận, gồm đối chiếu số kiện, tình trạng bao bì, dấu hiệu móp méo hoặc ướt và mã sản phẩm nhìn thấy được. Đồng kiểm không đồng nghĩa với quyền dùng thử, kích hoạt, lắp đặt hoặc bóc tem niêm phong của nhà sản xuất. Với COD, khách có thể kiểm tra hàng theo phạm vi đồng kiểm nhưng phải thanh toán đủ tiền đơn hàng trước khi mở hộp nếu quy định của hãng vận chuyển yêu cầu; nhân viên không hướng dẫn khách vi phạm quy định thu hộ. Nếu bao bì rách, niêm phong bất thường hoặc thiếu kiện, khách nên chụp ảnh, ghi chú tình trạng trên biên bản giao nhận và từ chối nhận khi hàng có dấu hiệu hư hỏng nghiêm trọng. Nhân viên tiếp nhận ảnh và mã đơn trong vòng 24 giờ để xác minh. Nếu khách đã ký nhận mà chưa kiểm tra bên trong, vẫn ghi nhận phản ánh trong 48 giờ, không tự động từ chối. Trường hợp hãng không hỗ trợ đồng kiểm, thông báo trước khi giao và hướng dẫn khách quay video mở kiện liên tục. Không hứa đổi mới trước khi đối chiếu bằng chứng và tình trạng thực tế.",
+    "keywords": ["đồng kiểm", "COD", "niêm phong", "biên bản giao nhận"]
+  },
+  {
+    "id": "SOP_04",
+    "category": "van_chuyen",
+    "title": "Giao hàng nhanh trong ngày",
+    "content": "Dịch vụ giao nhanh trong ngày chỉ áp dụng cho địa chỉ nằm trong vùng phục vụ, sản phẩm có sẵn tại kho gần nhất và đơn được xác nhận trước 14:00 từ thứ Hai đến thứ Bảy. Khung giao dự kiến là 2–6 giờ sau khi hãng nhận kiện; đây không phải thời điểm cam kết nếu thời tiết xấu, hạn chế giao thông hoặc nhu cầu tăng đột biến. Phí dịch vụ hiển thị theo khoảng cách, tối thiểu 40.000 đồng; nhân viên phải báo tổng phí và nhận xác nhận của khách trước khi chuyển đơn. Đơn sau 14:00, ngày Chủ nhật hoặc ngày lễ được xử lý vào ngày làm việc tiếp theo. Không dùng dịch vụ này cho hàng cồng kềnh, hàng cần lắp đặt hoặc địa chỉ ngoài vùng hỗ trợ. Thành viên VIP được giảm 20% phí giao nhanh tối đa 25.000 đồng mỗi đơn; thành viên Kim Cương được miễn phí giao nhanh tối đa 40.000 đồng mỗi đơn, còn Thường không có ưu đãi hạng. Ưu đãi không cộng dồn mã miễn phí ship. Nếu kho không đủ hàng sau khi khách đã thanh toán, báo ngay và xin lựa chọn đổi lịch hoặc hủy để hoàn theo phương thức ban đầu. Ghi rõ thời gian xác nhận và phí trong hồ sơ đơn.",
+    "keywords": ["giao nhanh", "giao trong ngày", "phí vận chuyển", "VIP", "Kim Cương"]
+  },
+  {
+    "id": "SOP_05",
+    "category": "van_chuyen",
+    "title": "Thay đổi địa chỉ trước khi giao",
+    "content": "Chỉ tiếp nhận đổi địa chỉ từ người đặt đơn hoặc người nhận đã xác minh được tối thiểu hai thông tin phù hợp như mã đơn và số điện thoại đăng ký. Trước khi bàn giao cho hãng, nhân viên có thể cập nhật miễn phí một lần nếu địa chỉ mới vẫn trong cùng khu vực tính cước. Sau khi hãng đã nhận hàng, việc đổi địa chỉ phụ thuộc khả năng hỗ trợ của hãng và có thể phát sinh 20.000 đồng hoặc cước giao lại; phải báo khách mức phí xác nhận trước khi đồng ý thay đổi. Không đổi tên người nhận hoặc số điện thoại sang thông tin của bên thứ ba nếu khách chưa xác thực. Địa chỉ mới ở huyện khác, đảo hoặc ngoài phạm vi phục vụ cần tính lại thời gian và phí; thời gian giao được tính lại từ lúc hãng chấp nhận yêu cầu. Nếu kiện đang ở trạng thái giao, yêu cầu khách liên hệ tổng đài hãng hoặc chờ giao thất bại để tạo yêu cầu mới, không hứa giữ kiện thành công. Nếu không thể đổi địa chỉ, khách có thể từ chối nhận; xử lý hoàn hàng và khoản thu theo quy trình tương ứng. Lưu dấu thời gian, thông tin đã xác minh và xác nhận của khách vào đơn hàng.",
+    "keywords": ["đổi địa chỉ", "người nhận", "đơn đang giao", "cước giao lại"]
+  },
+  {
+    "id": "SOP_06",
+    "category": "van_chuyen",
+    "title": "Giao hàng thất bại và giao lại",
+    "content": "Khi trạng thái báo giao không thành công, kiểm tra lý do, thời điểm shipper liên hệ và thông tin địa chỉ trong đơn trước khi quy trách nhiệm. Hãng thường thử giao tối đa 2 lần trong 2 ngày làm việc; số lần thực tế phụ thuộc tuyến và chính sách hãng. Nhân viên xác nhận khách còn nhu cầu nhận, khung giờ phù hợp và số điện thoại có thể liên lạc, sau đó gửi yêu cầu giao lại trong ngày làm việc kế tiếp. Nếu khách không có mặt, sai địa chỉ hoặc không nghe máy, phí giao lại tối đa 25.000 đồng có thể áp dụng sau khi hãng báo phí; không thu khoản chưa được xác nhận. Khách thuộc hạng Kim Cương được miễn phí lần giao lại đầu tiên mỗi tháng, VIP được giảm 50% tối đa 12.500 đồng và Thường tự thanh toán phí thực tế. Ưu đãi hạng không áp dụng khi kiện đã hoàn về kho. Sau 2 lần thất bại, hãng có thể hoàn hàng; nhân viên cần báo khách trước khi đóng yêu cầu nếu còn thời gian xử lý. COD chỉ thu khi giao thành công. Nếu lỗi thuộc hãng vận chuyển, chuyển tra soát và không thu phí giao lại từ khách. Cập nhật mọi lần liên hệ và kết quả vào hồ sơ.",
+    "keywords": ["giao thất bại", "giao lại", "shipper", "phí giao lại", "thành viên"]
+  },
+  {
+    "id": "SOP_07",
+    "category": "van_chuyen",
+    "title": "Kiện hàng thất lạc hoặc sai lệch hành trình",
+    "content": "Mở tra soát khi mã vận đơn không có cập nhật trên 72 giờ liên tục, kiện báo đã giao nhưng khách chưa nhận, hoặc điểm đến sai tỉnh. Xác minh mã đơn, người nhận, số điện thoại, địa chỉ và hỏi khách kiểm tra người thân, lễ tân hoặc điểm nhận hộ trước khi kết luận thất lạc. Không chia sẻ số điện thoại đầy đủ của shipper hoặc dữ liệu người nhận khác. Trong 1 ngày làm việc kể từ khi nhận đủ thông tin, gửi yêu cầu cho hãng và cung cấp mã tra soát cho khách. Hãng có tối đa 5 ngày làm việc để phản hồi; nếu hết hạn chưa có kết quả, quản lý vận hành tiếp tục escalate và cập nhật khách mỗi 2 ngày làm việc. Khi hãng xác nhận mất kiện, khách chọn gửi lại hàng nếu còn tồn hoặc hủy để hoàn tiền; khoản COD chưa thu thì không hoàn. Nếu trạng thái báo đã giao nhưng khách phủ nhận, yêu cầu hãng cung cấp bằng chứng giao nhận và không yêu cầu khách tự chịu trách nhiệm. Thành viên Kim Cương được ưu tiên cập nhật trong 4 giờ làm việc, nhưng không được tự động hoàn tiền trước xác minh; VIP và Thường nhận cập nhật trong 1 ngày làm việc. Lưu bằng chứng và kết luận cuối cùng.",
+    "keywords": ["thất lạc", "tra soát", "đã giao nhưng chưa nhận", "vận đơn"]
+  },
+  {
+    "id": "SOP_08",
+    "category": "bao_hanh",
+    "title": "Điều kiện tiếp nhận bảo hành tiêu chuẩn",
+    "content": "Bảo hành áp dụng cho lỗi kỹ thuật được xác định phát sinh từ nhà sản xuất trong thời hạn ghi trên phiếu hoặc trang sản phẩm, tính từ ngày khách nhận hàng. Nhân viên yêu cầu mã đơn, ảnh số sê-ri, mô tả lỗi và video ngắn nếu lỗi có thể tái hiện; không yêu cầu khách cung cấp mật khẩu thiết bị. Bộ phận kỹ thuật kiểm tra điều kiện trong 2 ngày làm việc kể từ khi nhận đủ thông tin, sau đó hướng dẫn gửi sản phẩm đến điểm tiếp nhận. Hàng cần có thân máy và phụ kiện thiết yếu để kiểm tra; thiếu hộp bên ngoài không phải lý do từ chối nếu hộp không được nêu là điều kiện bảo hành. Bảo hành không bao gồm vật tư tiêu hao hoặc hao mòn tự nhiên, trừ khi có lỗi sản xuất được xác nhận. Sản phẩm mua thanh lý hoặc ghi rõ không bảo hành phải theo điều kiện tại thời điểm mua. Thành viên VIP được miễn phí vận chuyển một chiều khi gửi bảo hành; Kim Cương được miễn hai chiều, còn Thường tự trả phí gửi đến trung tâm. Quyền lợi vận chuyển không làm thay đổi tiêu chuẩn kỹ thuật. Nếu ngoài phạm vi, gửi báo giá sửa chữa và chỉ thực hiện khi khách đồng ý bằng văn bản.",
+    "keywords": ["điều kiện bảo hành", "lỗi kỹ thuật", "sê-ri", "thành viên"]
+  },
+  {
+    "id": "SOP_09",
+    "category": "bao_hanh",
+    "title": "Từ chối bảo hành do rơi vỡ, vào nước hoặc tự ý sửa",
+    "content": "Từ chối bảo hành miễn phí khi kiểm tra kỹ thuật xác nhận hư hỏng do rơi, va đập, nứt vỡ, chất lỏng xâm nhập, nguồn điện sai chuẩn, côn trùng, thiên tai hoặc tự ý tháo sửa tại cơ sở không được ủy quyền. Không từ chối chỉ vì sản phẩm có vết xước nhỏ nếu chưa chứng minh vết xước liên quan đến lỗi được báo. Trung tâm cần chụp ảnh hiện trạng, ghi nhận dấu hiệu kỹ thuật, lập kết luận có mã hồ sơ và gửi khách trong 2 ngày làm việc sau kiểm tra. Khách có quyền yêu cầu đánh giá lại một lần trong 5 ngày làm việc bằng cách cung cấp thêm bằng chứng; đánh giá lại không đồng nghĩa chấp nhận bảo hành. Nếu lỗi độc lập với hư hỏng ngoại quan, kỹ thuật viên phải đánh giá từng lỗi thay vì loại toàn bộ yêu cầu. Có thể đề xuất sửa chữa tính phí, báo giá và thời hạn dự kiến trước khi sửa; nếu khách từ chối, hoàn trả sản phẩm trong 3 ngày làm việc. Hạng VIP hay Kim Cương không làm mất ngoại lệ do rơi vỡ hoặc vào nước, và không được miễn phí sửa lỗi do khách gây ra. Ghi rõ lý do, bằng chứng và quyền khiếu nại vào phiếu.",
+    "keywords": ["từ chối bảo hành", "rơi vỡ", "vào nước", "tự ý sửa"]
+  },
+  {
+    "id": "SOP_10",
+    "category": "bao_hanh",
+    "title": "Thời hạn sửa chữa và cập nhật tiến độ",
+    "content": "Sau khi trung tâm nhận sản phẩm đủ điều kiện, thời hạn xử lý thông thường là 7–10 ngày làm việc, không tính thời gian vận chuyển và chờ linh kiện nhập khẩu. Nhân viên tạo phiếu có ngày nhận, tình trạng ngoại quan, phụ kiện đi kèm và lỗi khách mô tả; khách nhận mã theo dõi trong ngày làm việc. Cập nhật tiến độ ít nhất mỗi 3 ngày làm việc khi chưa hoàn tất. Nếu cần linh kiện đặc biệt khiến thời gian dự kiến vượt 15 ngày làm việc, phải báo nguyên nhân, thời hạn mới và xin khách xác nhận tiếp tục chờ hay nhận sản phẩm để sau xử lý. Không cam kết đổi máy mới nếu quy trình kỹ thuật chưa kết luận không thể sửa. Khi sửa xong, kiểm thử chức năng chính và thông báo khách trong 1 ngày làm việc; sản phẩm lưu tại trung tâm tối đa 30 ngày trước khi áp dụng quy trình lưu kho riêng. Ngày bảo hành còn lại tiếp tục theo phiếu gốc, trừ khi chính sách sản phẩm quy định thay thế thời hạn. Kim Cương được cập nhật mỗi 1 ngày làm việc và ưu tiên xếp lịch kỹ thuật, nhưng không rút ngắn thời gian chờ linh kiện; VIP và Thường theo lịch thông thường. Lưu mọi lần liên hệ để tránh thông tin tiến độ mâu thuẫn.",
+    "keywords": ["thời hạn sửa chữa", "linh kiện", "tiến độ bảo hành", "Kim Cương"]
+  },
+  {
+    "id": "SOP_11",
+    "category": "bao_hanh",
+    "title": "Đổi mới sản phẩm lỗi trong thời gian đầu",
+    "content": "Khách có thể được đổi sản phẩm cùng model nếu trung tâm xác nhận lỗi nhà sản xuất trong 7 ngày kể từ ngày nhận và sản phẩm không có dấu hiệu rơi vỡ, vào nước hoặc can thiệp trái phép. Mốc 7 ngày tính theo ngày lịch; ngày cuối rơi vào ngày nghỉ thì tiếp nhận yêu cầu trực tuyến trong ngày đó và kiểm tra vào ngày làm việc kế tiếp. Nhân viên ghi nhận mã đơn, sê-ri, phụ kiện và bằng chứng lỗi, sau đó chuyển kỹ thuật xác minh trong tối đa 2 ngày làm việc. Đổi mới chỉ thực hiện khi có kết luận lỗi và còn hàng; nếu hết hàng, khách chọn chờ tối đa 10 ngày làm việc, đổi model tương đương có bù trừ giá sau khi đồng ý, hoặc hoàn tiền theo phương thức thanh toán. Không đổi ngay chỉ dựa trên mô tả chưa kiểm tra. Bao bì ngoài bị hư do vận chuyển được xử lý theo quy trình vận chuyển, không tự động làm mất quyền nếu sản phẩm còn nguyên. Hạng Kim Cương có thể được nhận máy thay thế tạm thời khi còn thiết bị dự phòng; VIP và Thường không có quyền này. Quyền ưu tiên không thay đổi điều kiện lỗi kỹ thuật. Gửi xác nhận phương án bằng văn bản và thu hồi sản phẩm lỗi.",
+    "keywords": ["đổi mới", "lỗi nhà sản xuất", "7 ngày", "sản phẩm thay thế"]
+  },
+  {
+    "id": "SOP_12",
+    "category": "bao_hanh",
+    "title": "Kiểm tra tình trạng bảo hành và giấy tờ",
+    "content": "Tra cứu bảo hành bằng mã đơn hàng hoặc số sê-ri trên hệ thống; không dùng ảnh chụp giấy tờ tùy thân nếu không thật sự cần thiết. Thời hạn bảo hành chuẩn của thiết bị thuộc nhóm A là 12 tháng, nhóm B là 24 tháng; thời hạn chính xác của từng sản phẩm phải đối chiếu trang sản phẩm và phiếu mua, không suy đoán từ nhóm hàng. Hóa đơn điện tử, email xác nhận đơn hoặc mã đơn có thể dùng thay phiếu giấy nếu hệ thống xác nhận giao dịch. Nếu sê-ri không đọc được, xin ảnh nhãn sản phẩm và chuyển kho xác minh trong 1 ngày làm việc. Trường hợp hàng tặng kèm có bảo hành riêng, kiểm tra điều khoản của phụ kiện; không tự áp dụng thời hạn thiết bị chính. Nếu dữ liệu ngày nhận và ngày kích hoạt khác nhau, dùng ngày nhận hàng làm mốc trừ khi điều kiện sản phẩm ghi khác. Khách VIP và Kim Cương không được gia hạn thời gian bảo hành tự động; chỉ chương trình có công bố rõ mới có hiệu lực. Thông báo kết quả tra cứu, ngày hết hạn và giấy tờ còn thiếu một cách cụ thể. Không thu phí tra cứu. Ghi mã sản phẩm và nguồn xác minh vào lịch sử hỗ trợ.",
+    "keywords": ["tra cứu bảo hành", "sê-ri", "hóa đơn", "thời hạn bảo hành"]
+  },
+  {
+    "id": "SOP_13",
+    "category": "bao_hanh",
+    "title": "Bảo hành phụ kiện và vật tư tiêu hao",
+    "content": "Phụ kiện đi kèm như cáp, bộ sạc hoặc tai nghe có thể có thời hạn ngắn hơn thân máy; mặc định là 3 tháng nếu trang sản phẩm không ghi thời hạn khác. Pin, đầu lọc, dây đeo và vật tư tiêu hao không bảo hành hao mòn do sử dụng bình thường, nhưng vẫn tiếp nhận lỗi sản xuất được báo trong 7 ngày kể từ khi nhận. Nhân viên ghi rõ phụ kiện nào lỗi, ngày bắt đầu sử dụng, dấu hiệu hỏng và điều kiện bảo quản; không kết luận lỗi do khách trước kiểm tra. Bộ phận kỹ thuật trả kết quả trong 3 ngày làm việc sau khi nhận đủ bằng chứng. Nếu phụ kiện được bán riêng, thời hạn căn cứ vào giao dịch riêng, không dùng ngày mua thiết bị chính. Đổi phụ kiện cần đúng mã tương thích và còn hàng; nếu hết hàng, báo phương án chờ hoặc hoàn giá trị phụ kiện. Quyền lợi vận chuyển bảo hành VIP/Kim Cương áp dụng theo hạng còn hiệu lực tại ngày tạo yêu cầu, không áp dụng hồi tố. Không tính phí kiểm tra khi lỗi thuộc nhà sản xuất; nếu phát hiện hỏng do sử dụng sai, phải báo phí trước khi sửa hoặc thay. Lưu ảnh và mã linh kiện để tránh gửi nhầm.",
+    "keywords": ["bảo hành phụ kiện", "vật tư tiêu hao", "pin", "cáp sạc"]
+  },
+  {
+    "id": "SOP_14",
+    "category": "bao_hanh",
+    "title": "Bảo hành sửa chữa tính phí và bàn giao",
+    "content": "Khi sản phẩm hết hạn bảo hành hoặc lỗi không thuộc phạm vi miễn phí, trung tâm lập báo giá gồm phí kiểm tra, linh kiện, công sửa và thời gian dự kiến. Khách có 5 ngày làm việc để đồng ý; im lặng không được xem là chấp thuận sửa chữa. Nếu khách từ chối, chỉ thu phí kiểm tra tối đa 80.000 đồng khi lỗi do tác động bên ngoài và khoản phí đã được thông báo trước khi gửi hàng; không thu nếu chưa thông báo. Sau khi khách duyệt, thời gian sửa thông thường là 3–7 ngày làm việc tùy linh kiện. Mọi linh kiện thay phải ghi trên phiếu và phần linh kiện cũ được trả lại nếu quy định kỹ thuật cho phép. Bảo hành cho phần sửa chữa là 90 ngày kể từ ngày bàn giao, không kéo dài bảo hành toàn bộ thiết bị. Trước khi giao lại, kiểm tra chức năng liên quan và yêu cầu khách xác nhận đã nhận đủ thiết bị, phụ kiện. Hạng Thường, VIP và Kim Cương đều nhận cùng tiêu chuẩn chất lượng sửa; hạng Kim Cương được miễn phí công sửa tối đa 100.000 đồng mỗi năm nếu chương trình đang hiệu lực, không gồm linh kiện. Báo rõ số dư quyền lợi và hạn dùng trước khi áp dụng. Lưu xác nhận báo giá.",
+    "keywords": ["sửa chữa tính phí", "báo giá", "linh kiện", "bảo hành sửa chữa"]
+  },
+  {
+    "id": "SOP_15",
+    "category": "doi_tra",
+    "title": "Đổi trả do thay đổi nhu cầu",
+    "content": "Khách được yêu cầu đổi hoặc trả hàng trong 7 ngày lịch kể từ ngày nhận nếu sản phẩm còn nguyên tem, chưa qua sử dụng, đủ phụ kiện và không bị kích hoạt khi điều kiện sản phẩm yêu cầu chưa kích hoạt. Gửi yêu cầu trước 23:59 ngày thứ bảy; ngày lễ không tự động kéo dài hạn. Nhân viên xin mã đơn, lý do và ảnh hiện trạng để sàng lọc, nhưng chỉ kho kiểm tra mới xác nhận đủ điều kiện cuối cùng. Đổi sang sản phẩm giá cao hơn thì khách thanh toán phần chênh; giá thấp hơn thì hoàn chênh sau khi nhận hàng đạt kiểm tra. Với đổi ý cá nhân, khách chịu phí gửi hàng về và phí gửi hàng mới; phí xử lý là 5% giá trị sản phẩm, tối thiểu 50.000 đồng. Thành viên VIP được giảm phí xử lý 50%, Kim Cương được miễn phí xử lý một lần mỗi quý; Thường trả đủ. Quyền lợi không miễn phí vận chuyển hoặc áp dụng hàng khuyến mại ghi rõ không đổi trả. Nếu sản phẩm lỗi hoặc giao sai, không áp dụng phí đổi ý này mà chuyển quy trình lỗi tương ứng. Gửi mã tiếp nhận và hướng dẫn đóng gói trước khi khách gửi.",
+    "keywords": ["đổi trả", "đổi ý", "tem niêm phong", "phí xử lý", "VIP"]
+  },
+  {
+    "id": "SOP_16",
+    "category": "doi_tra",
+    "title": "Đổi trả sản phẩm giao sai hoặc thiếu",
+    "content": "Nếu khách nhận sai model, màu, kích cỡ hoặc thiếu món so với xác nhận đơn, tiếp nhận trong 48 giờ kể từ lúc giao thành công để ưu tiên tra cứu nhanh. Khách cung cấp mã đơn và ảnh nhãn vận đơn, sản phẩm nhận được cùng toàn bộ kiện hàng; không yêu cầu khách tháo lắp sản phẩm để chứng minh. Kho đối chiếu đóng gói và camera (nếu có) trong 2 ngày làm việc. Khi xác nhận lỗi thuộc shop, gửi đúng hàng hoặc phần còn thiếu miễn phí; khách không trả phí vận chuyển, phí xử lý hay chênh lệch giá. Nếu sản phẩm đúng theo hóa đơn nhưng khách đặt nhầm, áp dụng quy trình đổi ý trong 7 ngày và mức phí tương ứng. Nếu khách báo sau 48 giờ, vẫn tiếp nhận nhưng có thể cần thêm bằng chứng và thời gian xác minh; không tự động từ chối. Hạng Thường, VIP, Kim Cương đều được miễn phí xử lý sai hàng vì đây là lỗi của shop, không phải quyền lợi thành viên. Nếu hàng đúng đã hết tồn, khách chọn chờ, nhận sản phẩm tương đương sau khi đồng ý hoặc hủy phần hàng và hoàn tiền. Thông báo kết quả bằng văn bản, giữ lại mã kiện và biên bản kho trong hồ sơ.",
+    "keywords": ["giao sai hàng", "thiếu sản phẩm", "đóng gói", "đổi đúng hàng"]
+  },
+  {
+    "id": "SOP_17",
+    "category": "doi_tra",
+    "title": "Hàng đã mở hộp, kích hoạt hoặc qua sử dụng",
+    "content": "Việc mở bao bì vận chuyển để đồng kiểm không đồng nghĩa sản phẩm đã qua sử dụng; đánh giá riêng tem nhà sản xuất, số lần kích hoạt và dấu vết sử dụng. Hàng đã bóc tem niêm phong hoặc kích hoạt chỉ được đổi trả khi có lỗi kỹ thuật được xác nhận, giao sai hoặc có điều khoản sản phẩm cho phép rõ ràng. Với hàng vệ sinh cá nhân, mỹ phẩm, thực phẩm và phần mềm có mã kích hoạt, không nhận đổi ý sau khi mở niêm phong vì lý do an toàn hoặc bản quyền. Trường hợp khách chưa sử dụng nhưng đã mở hộp, kho kiểm tra đủ phụ kiện và ngoại quan trong 2 ngày làm việc; có thể khấu trừ phí đóng gói lại 3% giá trị nếu chính sách sản phẩm cho phép. Không tự áp khoản khấu trừ khi chưa công bố lúc mua. Hạng Kim Cương không được miễn điều kiện niêm phong; VIP và Thường áp dụng cùng tiêu chuẩn. Nếu có dấu hiệu hư hỏng do vận chuyển, chuyển sang quy trình khiếu nại vận chuyển thay vì xem là hao mòn do khách. Nhân viên giải thích căn cứ từ trang sản phẩm, ảnh nhận hàng hoặc kết luận kỹ thuật. Mọi quyết định không nhận hàng phải nêu lý do, hình ảnh kiểm tra và cách yêu cầu rà soát.",
+    "keywords": ["mở hộp", "đã kích hoạt", "đã qua sử dụng", "niêm phong"]
+  },
+  {
+    "id": "SOP_18",
+    "category": "doi_tra",
+    "title": "Quy trình gửi trả và kiểm định hàng hoàn",
+    "content": "Sau khi yêu cầu được duyệt sơ bộ, gửi khách mã hoàn hàng và địa chỉ nhận trong vòng 1 ngày làm việc. Khách cần đóng gói chống sốc, ghi mã yêu cầu bên ngoài kiện và gửi trong 5 ngày lịch; quá hạn thì cần xin gia hạn trước khi gửi. Không gửi tiền mặt hoặc hàng ngoài danh sách được duyệt. Khi kho nhận kiện, quay video mở gói liên tục, đối chiếu mã sê-ri, phụ kiện, tem và tình trạng với ảnh ban đầu. Kết quả kiểm định được thông báo trong 3 ngày làm việc. Nếu đạt điều kiện, thực hiện đổi hoặc hoàn theo lựa chọn đã được duyệt; nếu không đạt, gửi ảnh và lý do, sau đó giữ hàng tối đa 7 ngày để khách chọn nhận lại hoặc yêu cầu rà soát. Phí gửi trả do khách chịu với đổi ý; shop chịu khi giao sai, hàng lỗi được xác nhận hoặc đã chấp thuận hỗ trợ trước. Kim Cương được shop thu xếp lấy hàng miễn phí một lần mỗi quý trong nội thành; không áp dụng ngoài khu vực và không thay thế quy định kiểm định. Không xác nhận hoàn tiền chỉ từ biên nhận gửi hàng khi kho chưa nhận kiện.",
+    "keywords": ["gửi trả", "kiểm định", "mã hoàn hàng", "phí vận chuyển"]
+  },
+  {
+    "id": "SOP_19",
+    "category": "doi_tra",
+    "title": "Hoàn tiền sau khi nhận hàng trả",
+    "content": "Chỉ tạo lệnh hoàn tiền sau khi kho xác nhận nhận hàng, kiểm định đạt điều kiện và đối chiếu đúng người thanh toán. Thời gian xử lý nội bộ tối đa 2 ngày làm việc sau khi duyệt. Tiền về ví điện tử thường trong 1–3 ngày làm việc; thẻ ghi nợ hoặc tín dụng trong 5–10 ngày làm việc; chuyển khoản ngân hàng trong 1–2 ngày làm việc. Đây là thời gian của đơn vị thanh toán, không tính ngày nghỉ và có thể dài hơn nếu ngân hàng tra soát. Hoàn về phương thức thanh toán ban đầu; không chuyển sang tài khoản khác nếu chưa xác minh chủ tài khoản và có phê duyệt quản lý. Với COD, yêu cầu khách cung cấp tên ngân hàng, số tài khoản và tên chủ tài khoản trùng người đặt; dữ liệu chỉ dùng cho giao dịch hoàn. Phí giao hàng ban đầu không hoàn với đổi ý, nhưng được hoàn khi lỗi giao sai hoặc sản phẩm lỗi thuộc shop. Mã giảm giá được hoàn theo điều kiện chương trình, không quy đổi thành tiền mặt. Các hạng thành viên không làm thay đổi thời gian xử lý của ngân hàng. Gửi mã giao dịch hoàn và hướng dẫn khách liên hệ ngân hàng nếu quá mốc tối đa 2 ngày làm việc.",
+    "keywords": ["hoàn tiền", "ví điện tử", "thẻ tín dụng", "COD", "thời gian hoàn"]
+  },
+  {
+    "id": "SOP_20",
+    "category": "doi_tra",
+    "title": "Đổi kích cỡ hoặc màu sắc",
+    "content": "Đổi kích cỡ hoặc màu trong cùng sản phẩm được tiếp nhận trong 7 ngày lịch nếu hàng chưa sử dụng, còn tem, đủ phụ kiện và không nằm trong danh mục hạn chế đổi. Nhân viên kiểm tra tồn kho trước khi tạo mã đổi; không giữ hàng quá 24 giờ nếu khách chưa xác nhận gửi hàng cũ. Nếu màu hoặc kích cỡ mới có giá cao hơn, khách thanh toán chênh lệch; nếu thấp hơn, hoàn chênh sau khi kho kiểm định. Đơn đổi ý chịu phí gửi hàng hai chiều và phí xử lý theo điều khoản sản phẩm; phải báo tổng phí trước khi khách gửi. Với lỗi tư vấn sai thông số được chứng minh qua nội dung trao đổi, chuyển quản lý duyệt miễn phí xử lý, nhưng không tự cam kết miễn cước. Nếu biến thể mới hết hàng, đề xuất chờ tối đa 10 ngày hoặc chọn hoàn tiền theo quy trình. Hàng đặt riêng hoặc khắc tên không đổi ý, ngoại trừ lỗi sản xuất. Thành viên VIP được miễn phí gửi hàng mới tối đa 30.000 đồng; Kim Cương được miễn cả hai chiều trong nội thành, Thường không có ưu đãi. Hạng được xác nhận tại ngày yêu cầu. Ghi rõ biến thể cũ, biến thể mới, khoản chênh và điều kiện đổi.",
+    "keywords": ["đổi kích cỡ", "đổi màu", "tồn kho", "phí đổi"]
+  },
+  {
+    "id": "SOP_21",
+    "category": "doi_tra",
+    "title": "Hàng khuyến mại, quà tặng và combo khi trả",
+    "content": "Đơn mua theo combo hoặc có quà tặng được xem xét theo toàn bộ điều kiện chương trình. Nếu khách trả sản phẩm chính nhưng giữ quà tặng, khấu trừ giá bán lẻ đã công bố của quà hoặc yêu cầu trả lại quà còn nguyên; thông báo lựa chọn trước khi duyệt hoàn tiền. Với combo giá gộp không tách đơn giá, không tự chia đều giá trị; xin xác nhận bộ phận kinh doanh trong 2 ngày làm việc. Quà tiêu hao đã mở hoặc mã điện tử đã sử dụng không thể nhận lại, nhưng giá trị có thể được khấu trừ nếu điều khoản chương trình nêu rõ trước khi mua. Nếu trả do lỗi sản phẩm hoặc giao sai, khách không phải chịu phạt khuyến mại; shop hướng dẫn trả quà chỉ khi hợp lý và không làm phát sinh chi phí cho khách. Mã giảm giá một lần có thể không được cấp lại sau khi hoàn, tùy điều kiện đã công bố. VIP hay Kim Cương không được giữ quà miễn phí khi hoàn toàn bộ đơn nếu chương trình quy định hoàn cả combo. Lưu ảnh quà, điều khoản khuyến mại tại ngày mua và xác nhận của khách. Nếu chưa xác định được giá trị khấu trừ, tạm dừng hoàn và báo thời gian xác minh, không tự ước lượng.",
+    "keywords": ["combo", "quà tặng", "khuyến mại", "khấu trừ hoàn tiền"]
+  },
+  {
+    "id": "SOP_22",
+    "category": "thanh_toan",
+    "title": "Đối soát thanh toán chuyển khoản",
+    "content": "Đơn chuyển khoản chỉ được xác nhận đã thanh toán khi giao dịch hiển thị thành công trên tài khoản hoặc cổng thanh toán của doanh nghiệp; ảnh chụp màn hình của khách là căn cứ tra cứu, không thay thế đối soát. Đối chiếu số tiền, thời gian, nội dung chuyển khoản và mã đơn trong vòng 2 giờ làm việc. Nếu thiếu nội dung hoặc sai số tiền, chuyển kế toán tra cứu trong tối đa 1 ngày làm việc và chưa phát hành hàng cho đến khi xác nhận đủ. Không yêu cầu khách chuyển thêm lần nữa khi giao dịch đầu tiên chưa được xác minh. Nếu khách chuyển thừa, ghi nhận số tiền dư và hoàn phần thừa trong 2 ngày làm việc sau khi xác nhận người gửi; phí ngân hàng do doanh nghiệp chịu nếu lỗi thuộc shop. Nếu chuyển thiếu, báo số tiền còn lại và chỉ tạo vận đơn sau khi khách hoàn tất hoặc được quản lý duyệt ngoại lệ. Không gửi thông tin tài khoản nhân viên hoặc tài khoản cá nhân. Mọi yêu cầu thay đổi người nhận hoàn tiền phải xác minh bổ sung. Hạng thành viên không rút ngắn thời gian đối soát hoặc cho phép bỏ chứng từ. Gửi xác nhận thanh toán qua kênh chính thức sau khi đối soát và lưu mã giao dịch để tra cứu khi có khiếu nại.",
+    "keywords": ["chuyển khoản", "đối soát", "chuyển thừa", "mã giao dịch"]
+  },
+  {
+    "id": "SOP_23",
+    "category": "thanh_toan",
+    "title": "Thanh toán qua ví điện tử và giao dịch treo",
+    "content": "Với thanh toán ví điện tử, trạng thái thành công trên cổng thanh toán mới là căn cứ xác nhận đơn. Giao dịch bị trừ tiền nhưng đơn vẫn chờ thanh toán được tra cứu bằng mã đơn, thời điểm, số tiền và mã giao dịch; khách không gửi mã PIN, mật khẩu hoặc OTP. Bộ phận thanh toán kiểm tra trong 4 giờ làm việc, trường hợp cần đối soát với ví có thể kéo dài 2 ngày làm việc. Không tạo đơn thanh toán lần hai trước khi có kết luận giao dịch đầu để tránh thu trùng. Nếu giao dịch thất bại và tiền được hoàn tự động, thời hạn hoàn thường 1–3 ngày làm việc; nếu quá 5 ngày, gửi mã tra soát để khách liên hệ nhà cung cấp ví. Nếu đơn chưa được tạo nhưng ví xác nhận đã thu tiền, giữ bằng chứng và chuyển kế toán xử lý, không yêu cầu khách tự chịu rủi ro. Mã ưu đãi ví chỉ áp dụng khi hệ thống ghi nhận đúng điều kiện, không hoàn tiền mặt giá trị mã. Các hạng Thường, VIP, Kim Cương đều theo cùng quy trình đối soát. Sau khi xác minh hoàn tất, cập nhật trạng thái đơn và gửi xác nhận trong ngày làm việc.",
+    "keywords": ["ví điện tử", "giao dịch treo", "trừ tiền", "thanh toán thất bại"]
+  },
+  {
+    "id": "SOP_24",
+    "category": "thanh_toan",
+    "title": "Thanh toán thẻ và thời gian ghi có",
+    "content": "Đơn thanh toán thẻ được xác nhận khi cổng thanh toán báo thành công, không căn cứ vào thông báo trừ tiền tạm thời từ ứng dụng ngân hàng. Nếu giao dịch bị từ chối nhưng tài khoản hiển thị khoản giữ chỗ, hướng dẫn khách chờ ngân hàng giải phóng; thời gian thường 5–10 ngày làm việc, tùy ngân hàng phát hành. Nhân viên tra cứu mã giao dịch trong 1 ngày làm việc và cung cấp mã tham chiếu khi có. Không thu lại tiền bằng hình thức khác nếu chưa xác nhận giao dịch đầu thất bại. Khi hoàn tiền được duyệt, gửi về thẻ ban đầu; thời gian hiển thị thường 5–10 ngày làm việc kể từ khi cổng thanh toán ghi nhận hoàn, có thể lâu hơn với thẻ quốc tế. Doanh nghiệp không thể chuyển hoàn thẻ sang tài khoản khác để rút ngắn thời gian. Nếu giao dịch bị ghi nợ hai lần, yêu cầu hai mã tham chiếu và mở tra soát trong ngày làm việc. Hạng Kim Cương được ưu tiên cập nhật hồ sơ trong 4 giờ làm việc, nhưng không thay đổi thời gian xử lý của ngân hàng; VIP và Thường được phản hồi trong 1 ngày làm việc. Không thu phí xử lý giao dịch trùng trước khi xác định nguyên nhân.",
+    "keywords": ["thẻ tín dụng", "thẻ ghi nợ", "ghi có", "hoàn tiền thẻ"]
+  },
+  {
+    "id": "SOP_25",
+    "category": "thanh_toan",
+    "title": "Thu hộ COD và chênh lệch khi nhận",
+    "content": "Số tiền COD khách cần trả phải khớp tổng tiền xác nhận trên đơn sau khi trừ khoản đã thanh toán trước đó. Trước khi bàn giao cho hãng, nhân viên kiểm tra tiền hàng, phí vận chuyển, mã giảm và số tiền thu hộ; không sửa số COD bằng trao đổi miệng với shipper. Nếu khách phát hiện yêu cầu thu cao hơn đơn, đề nghị khách chưa thanh toán, chụp màn hình đơn và liên hệ CSKH để xác minh trong giờ làm việc. Nếu đã trả cao hơn, xin biên nhận hoặc bằng chứng giao dịch và mở yêu cầu trong 24 giờ. Hãng thường chuyển tiền COD về doanh nghiệp trong 2–5 ngày làm việc; thời gian này không làm thay đổi quyền yêu cầu hóa đơn hoặc xác nhận thanh toán của khách. Khách có thể đồng kiểm ngoại quan theo quy định vận chuyển nhưng việc mở hàng trước khi trả COD phụ thuộc chính sách hãng. Không hướng dẫn khách chuyển thêm tiền vào tài khoản cá nhân. Hạng VIP được giảm tối đa 15.000 đồng phí COD khi chương trình đang hiệu lực; Kim Cương được miễn phí COD tối đa 20.000 đồng; Thường trả phí thực tế. Ưu đãi phải hiện trên đơn trước khi giao. Lưu hóa đơn và phản hồi của hãng để đối soát.",
+    "keywords": ["COD", "thu hộ", "chênh lệch", "phí COD", "đồng kiểm"]
+  },
+  {
+    "id": "SOP_26",
+    "category": "thanh_toan",
+    "title": "Xuất hóa đơn điện tử",
+    "content": "Khách yêu cầu hóa đơn điện tử cần cung cấp mã đơn, tên cá nhân hoặc doanh nghiệp, mã số thuế nếu có, địa chỉ và email nhận hóa đơn. Chỉ thu thông tin cần thiết cho chứng từ và không yêu cầu ảnh căn cước. Kế toán phát hành trong vòng 24 giờ làm việc sau khi nhận đủ dữ liệu và đơn đã thanh toán; yêu cầu sau 16:00 được tính từ ngày làm việc tiếp theo. Nhân viên kiểm tra chính tả và mã số thuế trước khi chuyển, khách chịu trách nhiệm xác nhận dữ liệu đã cung cấp. Nếu hóa đơn đã phát hành sai do lỗi nhập liệu của doanh nghiệp, chuyển kế toán điều chỉnh trong 2 ngày làm việc và thông báo mã xử lý. Nếu khách cung cấp sai thông tin, hướng dẫn quy trình điều chỉnh theo quy định hiện hành, không hứa có thể xóa hoặc thay hóa đơn đã phát hành. Với đơn có nhiều giao dịch thanh toán, hóa đơn căn cứ giá trị hàng hóa theo chứng từ bán hàng, không tự tách nhiều hóa đơn. Hạng thành viên không làm thay đổi hạn xử lý hoặc nội dung chứng từ. Không cam kết khấu trừ thuế thay khách. Lưu yêu cầu, email nhận và trạng thái phát hành trong hồ sơ đơn.",
+    "keywords": ["hóa đơn điện tử", "mã số thuế", "kế toán", "điều chỉnh hóa đơn"]
+  },
+  {
+    "id": "SOP_27",
+    "category": "thanh_toan",
+    "title": "Mã giảm giá, điểm thưởng và thứ tự áp dụng",
+    "content": "Trước khi thanh toán, hệ thống áp dụng mã giảm giá theo điều kiện tối thiểu, nhóm sản phẩm, thời hạn và số lượt còn lại. Mỗi đơn chỉ dùng một mã khuyến mại trừ khi điều khoản chiến dịch cho phép cộng dồn; điểm thưởng có thể dùng cùng mã nếu trang chương trình xác nhận. Nhân viên không tự tạo mã thay thế hoặc hứa bù khoản giảm bị bỏ lỡ sau khi đơn đã xác nhận. Nếu mã hợp lệ nhưng lỗi hệ thống, chụp mã lỗi, thời điểm và giỏ hàng, chuyển bộ phận thương mại kiểm tra trong 1 ngày làm việc trước khi khách thanh toán. Điểm thưởng thường được hoàn vào tài khoản trong 48 giờ sau khi đơn giao thành công; nếu đơn bị hủy, điểm đã dùng hoàn lại trong 3 ngày làm việc, trừ khi hết hạn theo điều khoản. Hạng VIP được cộng 1 điểm trên mỗi 20.000 đồng giá trị hàng đủ điều kiện; Kim Cương 1 điểm trên 15.000 đồng; Thường 1 điểm trên 30.000 đồng. Phí ship, thuế và phần thanh toán bằng điểm không tính tích lũy. Kiểm tra hạng tại thời điểm đơn hoàn tất. Quyền lợi hết hạn không được khôi phục thủ công nếu không có phê duyệt.",
+    "keywords": ["mã giảm giá", "điểm thưởng", "cộng dồn", "VIP", "Kim Cương"]
+  },
+  {
+    "id": "SOP_28",
+    "category": "thanh_toan",
+    "title": "Thanh toán trùng, thanh toán nhầm hoặc hoàn dư",
+    "content": "Khi khách báo bị trừ tiền hai lần, chuyển nhầm số tiền hoặc nhận hoàn dư, yêu cầu mã đơn, số tiền, thời gian và mã giao dịch; che các số thẻ không cần thiết nếu gửi ảnh. Kế toán đối chiếu sổ giao dịch trong 1 ngày làm việc. Nếu xác nhận thu trùng, hoàn khoản thừa về phương thức ban đầu trong 2 ngày làm việc sau khi duyệt; thời gian tiền về phụ thuộc ngân hàng hoặc ví. Nếu chuyển nhầm vào tài khoản của doanh nghiệp, chỉ hoàn sau khi xác minh người chuyển và tài khoản nhận thuộc chính chủ; không chuyển cho bên thứ ba chỉ theo email yêu cầu. Nếu hoàn dư do lỗi hệ thống, không tự trừ vào đơn khác; thông báo số tiền, nguyên nhân và cung cấp phương thức hoàn trả chính thức. Không yêu cầu khách cung cấp OTP hoặc truy cập đường dẫn lạ. Trường hợp giao dịch do bên trung gian xử lý, cung cấp mã tra soát thay vì cam kết ngày tiền về. Hạng Kim Cương được ưu tiên chuyển hồ sơ trong 4 giờ làm việc, nhưng thứ tự hoàn theo kiểm soát tài chính áp dụng như nhau. Lưu phê duyệt quản lý, chứng từ giao dịch và thông báo cho khách.",
+    "keywords": ["thanh toán trùng", "chuyển nhầm", "hoàn dư", "tra soát"]
+  },
+  {
+    "id": "SOP_29",
+    "category": "khieu_nai",
+    "title": "Tiếp nhận và phân loại khiếu nại",
+    "content": "Nhân viên để khách trình bày đầy đủ, xác nhận đã hiểu vấn đề và xin lỗi về trải nghiệm bất tiện mà không thừa nhận lỗi chưa được xác minh. Ghi nhận mã đơn nếu có, thời điểm, kênh liên hệ, nội dung mong muốn và bằng chứng khách tự nguyện cung cấp. Phân loại khiếu nại thành giao nhận, chất lượng, thanh toán, đổi trả hoặc thái độ phục vụ; trường hợp có nhiều nhóm thì tạo một hồ sơ chính và liên kết các nhóm liên quan. Gửi mã tiếp nhận ngay trong phiên trao đổi hoặc tối đa 2 giờ làm việc. Khiếu nại thông thường có phản hồi ban đầu trong 1 ngày làm việc, mức nghiêm trọng như thu tiền sai hoặc nguy cơ an toàn chuyển quản lý trong 2 giờ làm việc. Không yêu cầu dữ liệu nhạy cảm ngoài phạm vi xác minh, không tranh cãi trên mạng xã hội và không hứa bồi thường trước phê duyệt. Hạng Thường nhận cập nhật mỗi 2 ngày làm việc, VIP mỗi 1 ngày và Kim Cương mỗi 4 giờ làm việc khi hồ sơ đang mở; các hạn mức này là tần suất cập nhật, không phải cam kết giải quyết. Chốt lại bước tiếp theo và người phụ trách để khách biết trạng thái.",
+    "keywords": ["tiếp nhận khiếu nại", "phân loại", "mã hồ sơ", "phản hồi ban đầu"]
+  },
+  {
+    "id": "SOP_30",
+    "category": "khieu_nai",
+    "title": "Khiếu nại về thái độ nhân viên",
+    "content": "Áp dụng khi khách phản ánh nhân viên tư vấn, chăm sóc khách hàng hoặc giao nhận có lời nói thiếu tôn trọng, gây áp lực hoặc không phản hồi đúng hẹn. Tiếp nhận bình tĩnh, không ngắt lời, xin lỗi về trải nghiệm và hỏi thời điểm, kênh liên hệ, mã đơn cùng nội dung cụ thể. Không yêu cầu khách tự đối chất với nhân viên bị phản ánh. Chuyển quản lý dịch vụ trong 4 giờ làm việc; quản lý rà soát lịch sử cuộc gọi, tin nhắn hoặc xác minh với các bên trong 3 ngày làm việc. Nếu chưa đủ dữ liệu, yêu cầu thêm thông tin phù hợp nhưng vẫn giữ hồ sơ mở. Chỉ chia sẻ kết luận ở mức cần thiết, không tiết lộ hồ sơ kỷ luật hoặc thông tin cá nhân của nhân viên. Không hứa sa thải, xin lỗi công khai, voucher hay bồi thường khi chưa được phê duyệt. Có thể gửi lời xin lỗi chính thức và nêu biện pháp cải thiện sau khi xác minh. Khiếu nại có đe dọa hoặc dấu hiệu phân biệt đối xử phải báo ngay quản lý cấp cao. Hạng Kim Cương không được ưu tiên kết luận hoặc kỷ luật khác tiêu chuẩn; chỉ ưu tiên xác nhận đã nhận hồ sơ trong 1 giờ làm việc, còn VIP và Thường trong 4 giờ.",
+    "keywords": ["thái độ nhân viên", "dịch vụ", "xác minh", "khiếu nại"]
+  },
+  {
+    "id": "SOP_31",
+    "category": "khieu_nai",
+    "title": "Khiếu nại giao hàng trễ hoặc shipper ứng xử không phù hợp",
+    "content": "Xác minh mã vận đơn, ngày hẹn giao, trạng thái mới nhất và các lần liên hệ trước khi phản hồi khiếu nại. Với giao trễ, mở tra soát hãng trong 1 ngày làm việc nếu vượt mốc giao tối đa; thông báo khách thời gian dự kiến mới chỉ khi hãng xác nhận. Nếu phản ánh shipper có lời nói hoặc hành vi không phù hợp, ghi nhận thời điểm, tuyến giao và nội dung khách kể, không công khai thông tin cá nhân của shipper. Chuyển đồng thời quản lý vận hành và đầu mối hãng trong 4 giờ làm việc; yêu cầu kết quả xác minh trong 3 ngày làm việc. Nếu kiện cần giao lại, hỏi khách có còn nhu cầu và xác nhận phí trước khi tạo yêu cầu. Không tự hứa miễn phí, bồi thường hay đình chỉ shipper. Trường hợp kiện hư hỏng hoặc mất, tạo hồ sơ riêng về chất lượng vận chuyển và giữ ảnh, biên bản. Kim Cương được ưu tiên thông báo đã mở tra soát trong 2 giờ làm việc; VIP và Thường trong 1 ngày làm việc, nhưng việc bồi thường căn cứ lỗi và chính sách hãng như nhau. Gửi cập nhật kể cả khi chưa có kết luận nếu đã quá lịch hẹn.",
+    "keywords": ["giao trễ", "shipper", "đơn vị vận chuyển", "tra soát"]
+  },
+  {
+    "id": "SOP_32",
+    "category": "khieu_nai",
+    "title": "Khiếu nại về chất lượng sản phẩm và an toàn",
+    "content": "Khi khách phản ánh sản phẩm gây nóng bất thường, mùi khét, kích ứng, vỡ hoặc có nguy cơ an toàn, hướng dẫn ngừng sử dụng ngay, ngắt nguồn nếu an toàn và không tiếp tục thử nghiệm. Không yêu cầu khách tự tháo thiết bị. Ghi nhận mã đơn, model, sê-ri, thời điểm xảy ra, mức độ ảnh hưởng và ảnh hiện trạng; chỉ xin thông tin sức khỏe tối thiểu cần thiết. Chuyển kỹ thuật và quản lý an toàn sản phẩm ngay trong 1 giờ làm việc, giữ mẫu hoặc lô hàng liên quan nếu cần. Không chẩn đoán y tế hoặc khẳng định nguyên nhân trước đánh giá chuyên môn. Bộ phận phụ trách đưa hướng dẫn tiếp theo trong 1 ngày làm việc; tình huống có nguy cơ nghiêm trọng phải báo lãnh đạo trực ngay cả ngoài giờ theo quy trình khẩn cấp. Nếu khách cần chăm sóc y tế, khuyên liên hệ cơ sở y tế phù hợp mà không đưa kết luận bệnh lý. Không công khai hình ảnh hoặc câu chuyện khách khi chưa có đồng ý. Thành viên mọi hạng đều được xử lý theo cùng mức an toàn; quyền lợi VIP không thay thế quy trình. Lưu nhật ký thời gian, hướng dẫn đã đưa và người nhận trách nhiệm.",
+    "keywords": ["an toàn sản phẩm", "nguy cơ", "ngừng sử dụng", "chất lượng"]
+  },
+  {
+    "id": "SOP_33",
+    "category": "khieu_nai",
+    "title": "Khiếu nại thanh toán, hóa đơn hoặc khoản thu sai",
+    "content": "Tiếp nhận khiếu nại về trừ tiền nhiều lần, COD không khớp, hóa đơn sai hoặc khoản phí chưa được thông báo. Thu thập mã đơn, số tiền, thời gian và mã giao dịch; hướng dẫn khách che thông tin thẻ, không gửi mật khẩu hay OTP. Đối chiếu lịch sử cổng thanh toán, vận đơn và hóa đơn trong 1 ngày làm việc, sau đó thông báo đang xác minh nếu chưa có kết luận. Khoản thu sai đã xác nhận phải được hoàn hoặc điều chỉnh theo quy trình tài chính trong 2 ngày làm việc; thời gian ghi có phụ thuộc nhà cung cấp. Nếu lỗi hóa đơn, chuyển kế toán điều chỉnh theo quy định, không tự xóa chứng từ. Trường hợp khách bị thu bởi bên thứ ba không liên quan, cung cấp mã tra soát và kênh chính thức, không yêu cầu khách gửi tiền để xác minh. Không áp phí xử lý khiếu nại. Hạng Kim Cương được ưu tiên chuyển yêu cầu trong 4 giờ làm việc, nhưng số tiền hoàn và chứng từ phải được kiểm soát như mọi khách hàng. Nếu quá 2 ngày chưa có kết quả, quản lý tài chính phải nhận thông báo và đặt mốc cập nhật mới. Ghi toàn bộ chứng từ và kết quả trong hồ sơ.",
+    "keywords": ["khoản thu sai", "hóa đơn sai", "trừ tiền", "COD", "hoàn tiền"]
+  },
+  {
+    "id": "SOP_34",
+    "category": "khieu_nai",
+    "title": "Escalate khiếu nại chưa giải quyết đúng hạn",
+    "content": "Escalate hồ sơ khi quá thời hạn phản hồi đã thông báo, có thông tin trái ngược giữa các bộ phận, khách đã liên hệ từ 2 lần trở lên mà chưa có tiến triển, hoặc khách yêu cầu cấp quản lý. Nhân viên tổng hợp timeline, mã đơn, các bằng chứng, phương án đã thử và điểm còn vướng; không bắt khách kể lại từ đầu. Chuyển trưởng nhóm trong vòng 2 giờ làm việc kể từ khi phát hiện điều kiện escalate. Trưởng nhóm xác nhận nhận hồ sơ trong 4 giờ và giao một chủ sở hữu xử lý; mục tiêu có phương án hoặc mốc cập nhật cụ thể trong 2 ngày làm việc. Nếu liên quan pháp lý, an toàn, truyền thông diện rộng hoặc dữ liệu cá nhân, chuyển ngay bộ phận chuyên trách và không tự trả lời nội dung nhạy cảm. Hạng Kim Cương có thể được đưa lên hàng đợi ưu tiên, nhưng không bỏ qua bước phê duyệt; VIP và Thường vẫn được escalate theo cùng tiêu chí. Nếu chưa thể giải quyết ở mốc 2 ngày, phải thông báo lý do và lịch cập nhật tiếp theo. Đóng hồ sơ chỉ sau khi khách được thông báo kết quả và có ghi nhận phương án cuối cùng.",
+    "keywords": ["escalate", "quá hạn", "quản lý", "hồ sơ khiếu nại"]
+  },
+  {
+    "id": "SOP_35",
+    "category": "khieu_nai",
+    "title": "Bồi thường, voucher và quyền lợi thành viên khiếu nại",
+    "content": "Nhân viên tuyến đầu không tự hứa hoàn tiền ngoài giá trị giao dịch, bồi thường thiệt hại, tặng voucher hoặc nâng hạng. Quản lý chỉ xem xét hỗ trợ khi có lỗi được xác minh, mức ảnh hưởng, lịch sử xử lý và ngân sách chương trình. Mức hỗ trợ tham khảo tối đa là voucher 50.000 đồng cho lỗi phục vụ nhẹ đã xác nhận; hoàn phí vận chuyển tối đa 100.000 đồng khi shop hoặc hãng chịu trách nhiệm; khoản vượt mức cần trưởng bộ phận phê duyệt bằng văn bản. Không dùng voucher thay cho khoản hoàn tiền bắt buộc theo đơn. Hạng Thường được xem xét voucher tối đa 30.000 đồng, VIP tối đa 50.000 đồng, Kim Cương tối đa 80.000 đồng mỗi sự cố; các mức này là trần phê duyệt chứ không phải quyền lợi tự động. Không cộng nhiều voucher để vượt trần và không phân biệt kết luận sự cố theo hạng khách. Nếu từ chối hỗ trợ, giải thích căn cứ và phương án khắc phục còn khả thi. Ghi người duyệt, giá trị, hạn dùng và điều kiện sử dụng vào hồ sơ. Chỉ gửi mã qua kênh chính thức, không yêu cầu khách cung cấp dữ liệu thanh toán để nhận quà.",
+    "keywords": ["bồi thường", "voucher", "quyền lợi thành viên", "phê duyệt"]
+  }
+]

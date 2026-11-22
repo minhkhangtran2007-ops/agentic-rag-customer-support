@@ -1,0 +1,33 @@
+services:
+  # API FastAPI phân tích phản hồi và cung cấp dữ liệu cho giao diện.
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "${PORT:-7860}:${PORT:-7860}"
+    env_file:
+      - .env
+    environment:
+      PORT: ${PORT:-7860}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      APP_API_KEY: ${APP_API_KEY:-}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3000}
+      SUPABASE_URL: ${SUPABASE_URL:-http://127.0.0.1:54321}
+      SUPABASE_KEY: ${SUPABASE_KEY:-local-development-key-not-configured}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-nomic-ai/nomic-embed-text-v1.5}
+      EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-768}
+
+  # Giao diện người dùng, gọi API từ Backend.
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_KEY: ${NEXT_PUBLIC_API_KEY}
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:7860}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend

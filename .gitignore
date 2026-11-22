@@ -1,0 +1,25 @@
+# Tệp môi trường và thông tin bí mật
+.env
+.env.local
+!.env.example
+
+# Môi trường ảo Python và tệp được tạo tự động
+venv/
+.venv/
+backend/.venv/
+__pycache__/
+*.py[cod]
+*.tsbuildinfo
+.pytest_cache/
+
+# Thư viện Node.js và sản phẩm dựng từ Next.js
+node_modules/
+.next/
+frontend/node_modules/
+frontend/.next/
+
+# Tệp cấu hình trình soạn thảo và hệ điều hành trên máy
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
