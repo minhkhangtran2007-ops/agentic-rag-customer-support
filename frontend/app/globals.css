@@ -1,0 +1,274 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --background: #f8fafc;
+  --foreground: #18181b;
+  --border: #e4e4e7;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #09090b;
+  --foreground: #fafafa;
+  --border: #27272a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-inter);
+}
+
+@layer utilities {
+  .framer-glass {
+    @apply border border-white/10 bg-zinc-950/70 backdrop-blur-xl;
+  }
+
+  .framer-glow {
+    box-shadow: 0 0 30px rgba(181, 111, 255, 0.16);
+  }
+
+  .framer-gradient-text {
+    @apply bg-gradient-to-r from-amber-200 via-rose-200 to-violet-300 bg-clip-text text-transparent;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+}
+
+.dashboard-shell {
+  isolation: isolate;
+  background-color: var(--background);
+}
+
+.dashboard-ambient {
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 18% 25%, rgba(99, 102, 241, 0.12), transparent 34rem),
+    radial-gradient(ellipse at 76% 18%, rgba(6, 182, 212, 0.1), transparent 36rem),
+    radial-gradient(ellipse at 55% 65%, rgba(99, 102, 241, 0.055), transparent 44rem);
+}
+
+.dashboard-header {
+  background-color: rgba(9, 8, 11, 0.78);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.dashboard-panel {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.095);
+  border-radius: 1.35rem;
+  background: rgba(24, 24, 27, 0.75);
+  box-shadow:
+    0 18px 55px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.025);
+  backdrop-filter: blur(22px);
+  transition:
+    border-color 150ms ease-out,
+    box-shadow 150ms ease-out,
+    transform 150ms ease-out;
+}
+
+.dashboard-panel:hover {
+  border-color: rgba(129, 140, 248, 0.24);
+  box-shadow:
+    0 22px 65px rgba(0, 0, 0, 0.25),
+    0 0 32px rgba(99, 102, 241, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  transform: translateY(-1px);
+}
+
+.dashboard-chip {
+  backdrop-filter: blur(12px);
+}
+
+.aurora-hero {
+  background:
+    radial-gradient(ellipse at 14% 0%, rgba(139, 92, 246, 0.12), transparent 55%),
+    radial-gradient(ellipse at 85% 20%, rgba(6, 182, 212, 0.08), transparent 48%),
+    rgba(255, 255, 255, 0.68);
+}
+
+.dark .aurora-hero {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(99, 102, 241, 0.2), transparent 52%),
+    radial-gradient(ellipse at 86% 22%, rgba(6, 182, 212, 0.12), transparent 48%),
+    rgba(24, 24, 27, 0.6);
+}
+
+.aurora-gradient-text {
+  background-image: linear-gradient(100deg, #6366f1 0%, #8b5cf6 48%, #06b6d4 100%);
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .aurora-gradient-text {
+  background-image: linear-gradient(100deg, #a5b4fc 0%, #c4b5fd 48%, #67e8f9 100%);
+}
+
+.aurora-feature-badge {
+  display: inline-flex;
+  min-height: 1.85rem;
+  align-items: center;
+  border: 1px solid rgba(99, 102, 241, 0.14);
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.64);
+  padding: 0.375rem 0.75rem;
+  color: #52525b;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  backdrop-filter: blur(12px);
+}
+
+.dark .aurora-feature-badge {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(9, 9, 11, 0.42);
+  color: #d4d4d8;
+}
+
+.theme-switcher {
+  --theme-switch-duration: 150ms;
+  isolation: isolate;
+}
+
+.theme-switcher-indicator {
+  position: absolute;
+  z-index: 0;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / 3);
+  border: 1px solid rgba(99, 102, 241, 0.16);
+  border-radius: 0.6rem;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(24, 24, 27, 0.08);
+  transition: transform var(--theme-switch-duration) ease-out;
+}
+
+.theme-switcher[data-active="dark"] .theme-switcher-indicator {
+  transform: translateX(100%);
+}
+
+.theme-switcher[data-active="system"] .theme-switcher-indicator {
+  transform: translateX(200%);
+}
+
+.dark .theme-switcher-indicator {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: #27272a;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.theme-switcher-option::before {
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  border-radius: inherit;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.19), transparent 75%);
+  content: "";
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+}
+
+.theme-switcher-option:hover::before {
+  opacity: 1;
+}
+
+.dashboard-skeleton {
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.045) 25%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.045) 75%
+  );
+  background-size: 220% 100%;
+  animation: dashboard-shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes dashboard-shimmer {
+  to {
+    background-position: -220% 0;
+  }
+}
+
+.light .dashboard-header {
+  background-color: rgba(248, 250, 252, 0.82);
+  border-color: rgba(39, 39, 42, 0.08);
+}
+
+.light .dashboard-ambient {
+  background-image:
+    radial-gradient(rgba(99, 102, 241, 0.11) 0.65px, transparent 0.8px),
+    radial-gradient(ellipse at 18% 0%, rgba(196, 181, 253, 0.28), transparent 34rem),
+    radial-gradient(ellipse at 78% 8%, rgba(165, 243, 252, 0.26), transparent 36rem),
+    linear-gradient(180deg, rgba(238, 242, 255, 0.35), transparent 32rem);
+  background-position:
+    0 0,
+    center top,
+    center top,
+    center top;
+  background-size:
+    22px 22px,
+    auto,
+    auto,
+    auto;
+}
+
+.light .dashboard-panel {
+  border-color: rgba(228, 228, 231, 0.9);
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(99, 102, 241, 0.08);
+}
+
+.light .dashboard-panel:hover {
+  border-color: rgba(129, 140, 248, 0.32);
+  box-shadow: 0 12px 38px rgba(99, 102, 241, 0.12);
+}
+
+.light .aurora-hero {
+  border-color: rgba(199, 210, 254, 0.72);
+  background:
+    radial-gradient(ellipse at 14% 0%, rgba(196, 181, 253, 0.3), transparent 55%),
+    radial-gradient(ellipse at 85% 20%, rgba(165, 243, 252, 0.3), transparent 48%),
+    #fff;
+}
+
+.light .theme-switcher-indicator {
+  border-color: rgba(99, 102, 241, 0.12);
+}
+
+.dashboard-shell button:not(:disabled),
+.dashboard-shell [role="button"],
+.dashboard-shell summary {
+  cursor: pointer;
+}
+
+.dashboard-shell button:disabled {
+  cursor: not-allowed;
+}
+
+.dashboard-shell *,
+.dashboard-shell *::before,
+.dashboard-shell *::after {
+  transition-duration: 150ms !important;
+  transition-delay: 0ms !important;
+  transition-timing-function: ease-out !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-shell *,
+  .dashboard-shell *::before,
+  .dashboard-shell *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
