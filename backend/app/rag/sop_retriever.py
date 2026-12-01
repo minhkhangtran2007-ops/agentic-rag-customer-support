@@ -1,11 +1,10 @@
 """Truy xuất SOP bằng Hybrid Search, RRF và metadata filtering của Supabase."""
 
+import json
 import math
 import os
+import urllib.request
 from typing import Any
-from threading import Lock
-
-from huggingface_hub import InferenceClient
 
 try:
     from app.core.config import settings
@@ -36,26 +35,35 @@ CATEGORY_MAP = {
     "service_attitude": "khieu_nai",
 }
 
-_hf_client: InferenceClient | None = None
-_hf_client_lock = Lock()
 
+def _call_hf_embedding_api(text: str) -> list[float]:
+    """Gọi trực tiếp Hugging Face Router Inference API qua HTTP POST."""
+    hf_token = getattr(settings, "HF_TOKEN", None) or os.getenv("HF_TOKEN")
+    if not hf_token:
+        raise RuntimeError(
+            "Thiếu biến môi trường HF_TOKEN để gọi Hugging Face Inference API."
+        )
 
-def get_hf_client() -> InferenceClient:
-    """Khởi tạo Hugging Face InferenceClient một lần trong process."""
-    global _hf_client
-    if _hf_client is None:
-        with _hf_client_lock:
-            if _hf_client is None:
-                hf_token = getattr(settings, "HF_TOKEN", None) or os.getenv("HF_TOKEN")
-                if not hf_token:
-                    raise RuntimeError(
-                        "Thiếu biến môi trường HF_TOKEN để gọi Hugging Face Inference API."
-                    )
-                _hf_client = InferenceClient(
-                    model=settings.EMBEDDING_MODEL,
-                    token=hf_token,
-                )
-    return _hf_client
+    url = f"https://router.huggingface.co/hf-inference/models/{settings.EMBEDDING_MODEL}"
+    payload = json.dumps({"inputs": text}).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=payload,
+        headers={
+            "Authorization": f"Bearer {hf_token}",
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+
+    if isinstance(data, list) and data and isinstance(data[0], list):
+        return data[0]
+    if isinstance(data, list):
+        return data
+    raise ValueError(f"Phản hồi không hợp lệ từ Hugging Face API: {data}")
 
 
 class AdvancedSOPRetriever:
@@ -179,16 +187,8 @@ class AdvancedSOPRetriever:
     @staticmethod
     def _embed_query(query_text: str) -> list[float]:
         """Tạo vector truy vấn qua Hugging Face Inference API và chuẩn hóa L2."""
-        client = get_hf_client()
         prefixed_query = f"search_query: {query_text}"
-        raw_result = client.feature_extraction(prefixed_query)
-
-        # Chuyển đổi linh hoạt đầu ra (numpy array hoặc list lồng nhau) thành list 1 chiều
-        embedding_list = (
-            raw_result.tolist() if hasattr(raw_result, "tolist") else list(raw_result)
-        )
-        if embedding_list and isinstance(embedding_list[0], list):
-            embedding_list = embedding_list[0]
+        embedding_list = _call_hf_embedding_api(prefixed_query)
 
         if len(embedding_list) != settings.EMBEDDING_DIMENSIONS:
             raise ValueError(
