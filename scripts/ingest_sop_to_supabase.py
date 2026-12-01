@@ -1,190 +1,145 @@
-"""Nạp các điều khoản SOP vào cơ sở dữ liệu vector Supabase bằng embedding local."""
+"""Cập nhật lại toàn bộ vector SOP trên Supabase qua REST API bằng Gemini Embedding (768 chiều)."""
 
-import argparse
 import json
 import math
-import sys
+import os
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from pathlib import Path
-from typing import Any
 
-from sentence_transformers import SentenceTransformer
-from supabase import Client, create_client
-
-
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
-
-if hasattr(sys.stdout, "reconfigure"):
-    sys.stdout.reconfigure(encoding="utf-8")
-
-from backend.app.core.config import settings  # noqa: E402
-
-
-SOP_PATH = PROJECT_ROOT / "data" / "knowledge" / "sop_documents.json"
 TABLE_NAME = "sop_vectors"
-REQUIRED_CATEGORIES = {
-    "van_chuyen",
-    "bao_hanh",
-    "doi_tra",
-    "thanh_toan",
-    "khieu_nai",
-}
-MIN_CHUNK_WORDS = 150
-MAX_CHUNK_WORDS = 250
-REQUIRED_FIELDS = {"id", "category", "title", "content", "keywords"}
-_embedding_model: SentenceTransformer | None = None
+GEMINI_MODEL = "gemini-embedding-001"
+DIMENSIONS = 768
 
 
-def get_embedding_model() -> SentenceTransformer:
-    """Tái sử dụng embedding model trong suốt tiến trình nạp dữ liệu."""
-    global _embedding_model
-    if _embedding_model is None:
-        _embedding_model = SentenceTransformer(
-            settings.EMBEDDING_MODEL,
-            trust_remote_code=True,
-        )
-    return _embedding_model
+def load_env_file(env_path: str = ".env") -> None:
+    """Đọc các biến từ file .env vào os.environ nếu chưa tồn tại."""
+    path = Path(env_path)
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = value
 
 
-def load_sop_documents(path: Path = SOP_PATH) -> list[dict[str, Any]]:
-    """Đọc và xác thực danh sách SOP JSON trước khi tạo embedding."""
-    if not path.is_file():
-        raise FileNotFoundError(f"Không tìm thấy file SOP: {path}")
-
-    documents = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(documents, list) or not documents:
-        raise ValueError("File SOP phải chứa một mảng JSON không rỗng.")
-
-    seen_ids: set[str] = set()
-    for index, document in enumerate(documents, start=1):
-        if not isinstance(document, dict) or not REQUIRED_FIELDS.issubset(document):
-            raise ValueError(
-                f"SOP ở vị trí {index} phải có đủ các trường: "
-                f"{', '.join(sorted(REQUIRED_FIELDS))}."
-            )
-        if not all(
-            isinstance(document[field], str) and document[field].strip()
-            for field in ("id", "category", "title", "content")
-        ):
-            raise ValueError(
-                f"SOP ở vị trí {index} có id/category/title/content không hợp lệ."
-            )
-        if document["id"] in seen_ids:
-            raise ValueError(f"Mã SOP bị trùng: {document['id']}.")
-        seen_ids.add(document["id"])
-        if document["category"] not in REQUIRED_CATEGORIES:
-            raise ValueError(
-                f"Danh mục SOP không được hỗ trợ: {document['category']}."
-            )
-        if (
-            not isinstance(document["keywords"], list)
-            or not all(
-                isinstance(keyword, str) and keyword.strip()
-                for keyword in document["keywords"]
-            )
-        ):
-            raise ValueError(
-                f"Keywords của SOP {document['id']} phải là danh sách chuỗi."
-            )
-        word_count = len(document["content"].split())
-        if not MIN_CHUNK_WORDS <= word_count <= MAX_CHUNK_WORDS:
-            raise ValueError(
-                f"SOP {document['id']} có {word_count} từ; "
-                f"mỗi đoạn phải có từ {MIN_CHUNK_WORDS} đến "
-                f"{MAX_CHUNK_WORDS} từ."
-            )
-
-    missing_categories = REQUIRED_CATEGORIES - {
-        document["category"] for document in documents
-    }
-    if missing_categories:
-        raise ValueError(
-            "File SOP thiếu các danh mục bắt buộc: "
-            f"{', '.join(sorted(missing_categories))}."
-        )
-    return documents
-
-
-def _embed_text(text: str) -> list[float]:
-    """Tạo và xác thực vector nhúng bằng cùng model với lúc truy vấn."""
-    model = get_embedding_model()
-    embedding = model.encode(
-        f"search_document: {text}",
-        normalize_embeddings=True,
-    ).tolist()
-    if len(embedding) != settings.EMBEDDING_DIMENSIONS:
-        raise ValueError(
-            "Embedding không đúng số chiều yêu cầu: "
-            f"nhận {len(embedding)}, cần {settings.EMBEDDING_DIMENSIONS}."
-        )
-    if not all(
-        isinstance(value, (int, float))
-        and not isinstance(value, bool)
-        and math.isfinite(value)
-        for value in embedding
-    ):
-        raise ValueError("Embedding chứa giá trị không phải số hữu hạn.")
-    return [float(value) for value in embedding]
-
-
-def ingest_sop(rebuild: bool = False) -> int:
-    """Đọc SOP, tạo vector và nạp các điều khoản vào bảng Supabase."""
-    documents = load_sop_documents()
-    print(f"Đã đọc và xác thực được {len(documents)} điều khoản SOP.")
-
-    records: list[dict[str, Any]] = []
-    for index, document in enumerate(documents, start=1):
-        print(
-            f"Đang tạo embedding {index}/{len(documents)} "
-            f"cho {document['id']}..."
-        )
-        embedding_text = (
-            f"{document['title']}\n{document['content']}\n"
-            f"Keywords: {'; '.join(document['keywords'])}"
-        )
-        records.append(
-            {
-                "sop_code": document["id"],
-                "category": document["category"],
-                "title": document["title"],
-                "content": document["content"],
-                "metadata": {
-                    "policy_id": document["id"],
-                    "category": document["category"],
-                    "title": document["title"],
-                },
-                "embedding": _embed_text(embedding_text),
-            }
-        )
-
-    client: Client = create_client(
-        settings.SUPABASE_URL,
-        settings.SUPABASE_KEY,
+def get_gemini_document_embedding(text: str, api_key: str) -> list[float]:
+    """Tạo vector 768 chiều cho tài liệu SOP bằng Gemini API và chuẩn hóa L2."""
+    url = (
+        f"https://generativelanguage.googleapis.com/v1beta/models/"
+        f"{GEMINI_MODEL}:embedContent?key={api_key}"
     )
-    table = client.table(TABLE_NAME)
-    if rebuild:
-        print("Đang xóa toàn bộ các bản ghi SOP cũ trong Supabase...")
-        table.delete().neq("content", "").execute()
+    payload = json.dumps({
+        "model": f"models/{GEMINI_MODEL}",
+        "content": {"parts": [{"text": text}]},
+        "taskType": "RETRIEVAL_DOCUMENT",
+        "outputDimensionality": DIMENSIONS,
+    }).encode("utf-8")
 
-    print(f"Đang upsert {len(records)} điều khoản vào Supabase...")
-    table.upsert(records, on_conflict="sop_code").execute()
-    print(f"Hoàn tất upsert {len(records)} điều khoản SOP.")
-    return len(records)
+    req = urllib.request.Request(
+        url,
+        data=payload,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="ignore")
+        raise RuntimeError(f"Gemini API HTTP {exc.code}: {detail}") from exc
+
+    values = data.get("embedding", {}).get("values")
+    if not isinstance(values, list) or len(values) != DIMENSIONS:
+        raise ValueError(f"Embedding không hợp lệ: {data}")
+
+    # Chuẩn hóa L2 giống hệt lúc truy vấn trong sop_retriever.py
+    float_values = [float(v) for v in values]
+    norm = math.sqrt(sum(v * v for v in float_values))
+    if norm > 0:
+        float_values = [v / norm for v in float_values]
+    return float_values
+
+
+def supabase_request(
+    base_url: str,
+    api_key: str,
+    method: str,
+    endpoint: str,
+    body: dict | None = None,
+) -> list[dict]:
+    """Gọi trực tiếp Supabase PostgREST API bằng thư viện chuẩn Python."""
+    url = f"{base_url.rstrip('/')}/rest/v1/{endpoint}"
+    headers = {
+        "apikey": api_key,
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+        "Prefer": "return=representation",
+    }
+    data = json.dumps(body).encode("utf-8") if body is not None else None
+    req = urllib.request.Request(url, data=data, headers=headers, method=method)
+
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            raw = resp.read().decode("utf-8")
+            return json.loads(raw) if raw else []
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="ignore")
+        raise RuntimeError(f"Supabase REST HTTP {exc.code}: {detail}") from exc
 
 
 def main() -> None:
-    """Đọc tham số dòng lệnh và chạy tiến trình nạp SOP."""
-    parser = argparse.ArgumentParser(
-        description="Nạp cẩm nang SOP vào Supabase Vector DB."
+    load_env_file(".env")
+
+    supabase_url = os.getenv("SUPABASE_URL")
+    supabase_key = os.getenv("SUPABASE_SERVICE_ROLE_KEY") or os.getenv("SUPABASE_KEY")
+    gemini_api_key = os.getenv("GEMINI_API_KEY")
+
+    if not supabase_url or not supabase_key:
+        raise RuntimeError("Thiếu SUPABASE_URL hoặc SUPABASE_KEY trong file .env")
+    if not gemini_api_key:
+        raise RuntimeError("Thiếu GEMINI_API_KEY trong file .env")
+
+    # 1. Lấy toàn bộ bản ghi SOP đang có trên Supabase
+    rows = supabase_request(
+        supabase_url,
+        supabase_key,
+        method="GET",
+        endpoint=f"{TABLE_NAME}?select=id,sop_code,title,content",
     )
-    parser.add_argument(
-        "--rebuild",
-        action="store_true",
-        help="Xóa các bản ghi SOP hiện có trước khi nạp lại.",
-    )
-    args = parser.parse_args()
-    ingest_sop(rebuild=args.rebuild)
+
+    if not rows:
+        print(f"Không tìm thấy dữ liệu trong bảng '{TABLE_NAME}'.")
+        return
+
+    print(f"Tìm thấy {len(rows)} tài liệu SOP. Bắt đầu cập nhật embedding...")
+
+    # 2. Tạo vector mới và cập nhật từng dòng qua PATCH
+    for idx, row in enumerate(rows, start=1):
+        doc_text = f"{row.get('title', '')}\n{row.get('content', '')}".strip()
+        new_embedding = get_gemini_document_embedding(doc_text, gemini_api_key)
+
+        row_id = urllib.parse.quote(str(row["id"]), safe="")
+        supabase_request(
+            supabase_url,
+            supabase_key,
+            method="PATCH",
+            endpoint=f"{TABLE_NAME}?id=eq.{row_id}",
+            body={"embedding": new_embedding},
+        )
+
+        print(f"[{idx}/{len(rows)}] Đã cập nhật SOP: {row.get('sop_code')} - {row.get('title')}")
+        time.sleep(0.3)
+
+    print("Hoàn tất đồng bộ toàn bộ vector SOP sang Gemini Embedding 768 chiều!")
 
 
 if __name__ == "__main__":
