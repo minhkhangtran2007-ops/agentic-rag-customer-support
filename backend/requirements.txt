@@ -17,3 +17,6 @@ sentence-transformers>=3.3,<6.0
 
 # Tiện ích xử lý dữ liệu và đánh giá
 pandas>=2.2,<3.0
+
+# Thư viện thao tác tensor bắt buộc cho mô hình embedding nomic-embed=text-v1.5
+einops>=0.8,<1.0
