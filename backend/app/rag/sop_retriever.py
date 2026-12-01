@@ -19,6 +19,7 @@ except ModuleNotFoundError as error:
 
 RPC_NAME = "match_sop_hybrid"
 MAX_SOP_RESULTS = 2
+GEMINI_EMBEDDING_MODEL = "gemini-embedding-001"
 SOP_CATEGORIES = {
     "van_chuyen",
     "bao_hanh",
@@ -37,26 +38,29 @@ CATEGORY_MAP = {
 }
 
 
-def _call_hf_embedding_api(text: str) -> list[float]:
-    """Gọi trực tiếp Hugging Face Router Inference API qua HTTP POST."""
-    hf_token = getattr(settings, "HF_TOKEN", None) or os.getenv("HF_TOKEN")
-    if not hf_token:
+def _call_gemini_embedding_api(text: str, task_type: str = "RETRIEVAL_QUERY") -> list[float]:
+    """Gọi trực tiếp Google Gemini Embedding API miễn phí (768 chiều)."""
+    api_key = getattr(settings, "GEMINI_API_KEY", None) or os.getenv("GEMINI_API_KEY")
+    if not api_key:
         raise RuntimeError(
-            "Thiếu biến môi trường HF_TOKEN để gọi Hugging Face Inference API."
+            "Thiếu biến môi trường GEMINI_API_KEY để tạo embedding."
         )
 
     url = (
-        f"https://router.huggingface.co/hf-inference/models/"
-        f"{settings.EMBEDDING_MODEL}/pipeline/feature-extraction"
+        f"https://generativelanguage.googleapis.com/v1beta/models/"
+        f"{GEMINI_EMBEDDING_MODEL}:embedContent?key={api_key}"
     )
-    payload = json.dumps({"inputs": text}).encode("utf-8")
+    payload = json.dumps({
+        "model": f"models/{GEMINI_EMBEDDING_MODEL}",
+        "content": {"parts": [{"text": text}]},
+        "taskType": task_type,
+        "outputDimensionality": settings.EMBEDDING_DIMENSIONS,
+    }).encode("utf-8")
+
     req = urllib.request.Request(
         url,
         data=payload,
-        headers={
-            "Authorization": f"Bearer {hf_token}",
-            "Content-Type": "application/json",
-        },
+        headers={"Content-Type": "application/json"},
         method="POST",
     )
 
@@ -65,13 +69,12 @@ def _call_hf_embedding_api(text: str) -> list[float]:
             data = json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="ignore")
-        raise RuntimeError(f"HF API HTTP {exc.code}: {detail}") from exc
+        raise RuntimeError(f"Gemini Embedding API HTTP {exc.code}: {detail}") from exc
 
-    if isinstance(data, list) and data and isinstance(data[0], list):
-        return data[0]
-    if isinstance(data, list):
-        return data
-    raise ValueError(f"Phản hồi không hợp lệ từ Hugging Face API: {data}")
+    values = data.get("embedding", {}).get("values")
+    if not isinstance(values, list) or not values:
+        raise ValueError(f"Phản hồi không hợp lệ từ Gemini Embedding API: {data}")
+    return values
 
 
 class AdvancedSOPRetriever:
@@ -194,9 +197,11 @@ class AdvancedSOPRetriever:
 
     @staticmethod
     def _embed_query(query_text: str) -> list[float]:
-        """Tạo vector truy vấn qua Hugging Face Inference API và chuẩn hóa L2."""
-        prefixed_query = f"search_query: {query_text}"
-        embedding_list = _call_hf_embedding_api(prefixed_query)
+        """Tạo vector truy vấn qua Google Gemini Embedding API và chuẩn hóa L2."""
+        embedding_list = _call_gemini_embedding_api(
+            query_text,
+            task_type="RETRIEVAL_QUERY",
+        )
 
         if len(embedding_list) != settings.EMBEDDING_DIMENSIONS:
             raise ValueError(
@@ -213,7 +218,7 @@ class AdvancedSOPRetriever:
                 "Embedding chứa giá trị không phải số hữu hạn."
             )
 
-        # Chuẩn hóa L2 (tương đương normalize_embeddings=True)
+        # Chuẩn hóa L2
         float_values = [float(value) for value in embedding_list]
         norm = math.sqrt(sum(v * v for v in float_values))
         if norm > 0:
