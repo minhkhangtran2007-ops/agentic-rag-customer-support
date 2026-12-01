@@ -1,10 +1,11 @@
 """Truy xuất SOP bằng Hybrid Search, RRF và metadata filtering của Supabase."""
 
 import math
+import os
 from typing import Any
 from threading import Lock
 
-from sentence_transformers import SentenceTransformer
+from huggingface_hub import InferenceClient
 
 try:
     from app.core.config import settings
@@ -35,21 +36,26 @@ CATEGORY_MAP = {
     "service_attitude": "khieu_nai",
 }
 
-_embedding_model: SentenceTransformer | None = None
-_embedding_model_lock = Lock()
+_hf_client: InferenceClient | None = None
+_hf_client_lock = Lock()
 
 
-def get_embedding_model() -> SentenceTransformer:
-    """Tải embedding model một lần trong process; Docker build đã cache weights."""
-    global _embedding_model
-    if _embedding_model is None:
-        with _embedding_model_lock:
-            if _embedding_model is None:
-                _embedding_model = SentenceTransformer(
-                    settings.EMBEDDING_MODEL,
-                    trust_remote_code=True,
+def get_hf_client() -> InferenceClient:
+    """Khởi tạo Hugging Face InferenceClient một lần trong process."""
+    global _hf_client
+    if _hf_client is None:
+        with _hf_client_lock:
+            if _hf_client is None:
+                hf_token = getattr(settings, "HF_TOKEN", None) or os.getenv("HF_TOKEN")
+                if not hf_token:
+                    raise RuntimeError(
+                        "Thiếu biến môi trường HF_TOKEN để gọi Hugging Face Inference API."
+                    )
+                _hf_client = InferenceClient(
+                    model=settings.EMBEDDING_MODEL,
+                    token=hf_token,
                 )
-    return _embedding_model
+    return _hf_client
 
 
 class AdvancedSOPRetriever:
@@ -172,29 +178,39 @@ class AdvancedSOPRetriever:
 
     @staticmethod
     def _embed_query(query_text: str) -> list[float]:
-        """Tạo vector truy vấn trong container bằng sentence-transformers."""
-        model = get_embedding_model()
+        """Tạo vector truy vấn qua Hugging Face Inference API và chuẩn hóa L2."""
+        client = get_hf_client()
         prefixed_query = f"search_query: {query_text}"
-        embedding_array = model.encode(
-            prefixed_query,
-            normalize_embeddings=True,
+        raw_result = client.feature_extraction(prefixed_query)
+
+        # Chuyển đổi linh hoạt đầu ra (numpy array hoặc list lồng nhau) thành list 1 chiều
+        embedding_list = (
+            raw_result.tolist() if hasattr(raw_result, "tolist") else list(raw_result)
         )
-        embedding = embedding_array.tolist()
-        if len(embedding) != settings.EMBEDDING_DIMENSIONS:
+        if embedding_list and isinstance(embedding_list[0], list):
+            embedding_list = embedding_list[0]
+
+        if len(embedding_list) != settings.EMBEDDING_DIMENSIONS:
             raise ValueError(
                 "Embedding không đúng số chiều yêu cầu: "
-                f"nhận {len(embedding)}, cần {settings.EMBEDDING_DIMENSIONS}."
+                f"nhận {len(embedding_list)}, cần {settings.EMBEDDING_DIMENSIONS}."
             )
         if not all(
             isinstance(value, (int, float))
             and not isinstance(value, bool)
             and math.isfinite(value)
-            for value in embedding
+            for value in embedding_list
         ):
             raise ValueError(
                 "Embedding chứa giá trị không phải số hữu hạn."
             )
-        return [float(value) for value in embedding]
+
+        # Chuẩn hóa L2 (tương đương normalize_embeddings=True)
+        float_values = [float(value) for value in embedding_list]
+        norm = math.sqrt(sum(v * v for v in float_values))
+        if norm > 0:
+            float_values = [v / norm for v in float_values]
+        return float_values
 
 
 def get_relevant_sop(query: str, k: int = MAX_SOP_RESULTS) -> list[str]:

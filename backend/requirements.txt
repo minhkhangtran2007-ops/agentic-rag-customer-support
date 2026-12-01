@@ -1,5 +1,4 @@
 # Phiên bản Python: 3.12
-# Các thư viện bên thứ ba được backend/, scripts/ và evaluation/ sử dụng trực tiếp.
 
 # Máy chủ web và kiểm tra dữ liệu
 fastapi>=0.115,<1.0
@@ -10,13 +9,10 @@ pydantic>=2.9,<3.0
 pydantic-settings>=2.6,<3.0
 python-dotenv>=1.0,<2.0
 
-# Mô hình ngôn ngữ lớn, cơ sở dữ liệu vector và bộ nhớ đệm
+# Mô hình ngôn ngữ lớn, cơ sở dữ liệu vector và API Embedding
 groq>=0.11,<1.0
 supabase>=2.10,<3.0
-sentence-transformers>=3.3,<6.0
+huggingface-hub>=0.26,<1.0
 
 # Tiện ích xử lý dữ liệu và đánh giá
 pandas>=2.2,<3.0
-
-# Thư viện thao tác tensor bắt buộc cho mô hình embedding nomic-embed=text-v1.5
-einops>=0.8,<1.0
