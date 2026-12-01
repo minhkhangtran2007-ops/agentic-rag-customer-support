@@ -3,6 +3,7 @@
 import json
 import math
 import os
+import urllib.error
 import urllib.request
 from typing import Any
 
@@ -44,7 +45,10 @@ def _call_hf_embedding_api(text: str) -> list[float]:
             "Thiếu biến môi trường HF_TOKEN để gọi Hugging Face Inference API."
         )
 
-    url = f"https://router.huggingface.co/hf-inference/models/{settings.EMBEDDING_MODEL}"
+    url = (
+        f"https://router.huggingface.co/hf-inference/models/"
+        f"{settings.EMBEDDING_MODEL}/pipeline/feature-extraction"
+    )
     payload = json.dumps({"inputs": text}).encode("utf-8")
     req = urllib.request.Request(
         url,
@@ -56,8 +60,12 @@ def _call_hf_embedding_api(text: str) -> list[float]:
         method="POST",
     )
 
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="ignore")
+        raise RuntimeError(f"HF API HTTP {exc.code}: {detail}") from exc
 
     if isinstance(data, list) and data and isinstance(data[0], list):
         return data[0]
