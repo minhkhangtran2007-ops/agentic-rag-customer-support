@@ -27,7 +27,9 @@ import {
   Download,
   Edit3,
   FileText,
+  Hexagon,
   LoaderCircle,
+  Menu,
   MessageSquareText,
   Monitor,
   Moon,
@@ -75,7 +77,9 @@ type SampleCategory =
   | "shipping"
   | "product_quality"
   | "service_attitude"
-  | "crisis";
+  | "crisis"
+  | "billing_invoice"
+  | "policy_inquiry";
 
 type SopItem = {
   policy_id: string;
@@ -165,28 +169,28 @@ const samples: {
   text: string;
 }[] = [
   {
-    label: "Mẫu Vận Chuyển",
+    label: "Giao hàng trễ & hoàn tiền",
     category: "shipping",
     emoji: "🚚",
-    text: "Đơn hàng của tôi đã quá ngày giao dự kiến 4 ngày nhưng vẫn chưa thấy cập nhật. Tôi cần nhận hàng sớm để tặng sinh nhật, nhờ shop kiểm tra giúp.",
+    text: "Đơn hàng của tôi đã trễ 4 ngày so với dự kiến. Nếu không thể giao trong hôm nay, vui lòng hướng dẫn tôi làm thủ tục hoàn tiền.",
   },
   {
-    label: "Mẫu Lỗi Sản Phẩm",
+    label: "Lỗi thanh toán trùng lặp",
+    category: "billing_invoice",
+    emoji: "💳",
+    text: "Tôi bị trừ tiền hai lần cho cùng một đơn hàng. Vui lòng kiểm tra giao dịch và hoàn lại khoản thanh toán bị trùng.",
+  },
+  {
+    label: "Yêu cầu xuất hóa đơn VAT",
+    category: "policy_inquiry",
+    emoji: "🧾",
+    text: "Tôi cần xuất hóa đơn VAT cho đơn hàng vừa mua. Vui lòng hướng dẫn cách cung cấp thông tin công ty và nhận hóa đơn.",
+  },
+  {
+    label: "Sản phẩm lỗi & đổi trả",
     category: "product_quality",
     emoji: "📦",
-    text: "Áo vừa nhận bị bung chỉ ở tay áo và màu thực tế khác khá nhiều so với hình. Tôi muốn được hỗ trợ đổi sản phẩm.",
-  },
-  {
-    label: "Mẫu Thái Độ",
-    category: "service_attitude",
-    emoji: "💬",
-    text: "Tôi đã nhắn tin hỏi về chính sách đổi size từ hôm qua nhưng nhân viên trả lời rất khó chịu và chưa giải quyết được vấn đề.",
-  },
-  {
-    label: "Mẫu Khủng Hoảng",
-    category: "crisis",
-    emoji: "🚨",
-    text: "Tôi đã đăng bài về sự cố đơn hàng lên mạng xã hội và có nhiều người đang chia sẻ. Mong thương hiệu phản hồi và xử lý ngay.",
+    text: "Sản phẩm tôi vừa nhận bị bung chỉ ở tay áo và màu thực tế khác so với hình. Tôi muốn được hỗ trợ đổi sản phẩm.",
   },
 ];
 
@@ -277,6 +281,8 @@ const urgencyStyles: Record<string, string> = {
 };
 
 const panelClass = "dashboard-panel";
+const statusBadgeClass =
+  "status-badge inline-flex items-center justify-center text-center leading-tight px-3 py-1 rounded-full";
 const headingClass = "text-zinc-900 dark:text-zinc-100";
 const secondaryClass = "text-zinc-500 dark:text-zinc-400";
 const subtleBorderClass = "border-zinc-200 dark:border-white/10";
@@ -459,7 +465,6 @@ export default function Home() {
   const [streamRetrieval, setStreamRetrieval] =
     useState<StreamingRetrieval | null>(null);
   const [streamDraft, setStreamDraft] = useState("");
-  const [hoveredTab, setHoveredTab] = useState<ThemeMode | null>(null);
   const [error, setError] = useState("");
   const [backendOnline, setBackendOnline] = useState<boolean | null>(null);
   const [copied, setCopied] = useState(false);
@@ -478,6 +483,7 @@ export default function Home() {
   const [analyticsError, setAnalyticsError] = useState("");
   const [historyOpen, setHistoryOpen] = useState(false);
   const [sopOpen, setSopOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [sops, setSops] = useState<SopRecord[]>([]);
   const [sopsLoading, setSopsLoading] = useState(false);
   const [sopsError, setSopsError] = useState("");
@@ -1234,10 +1240,10 @@ export default function Home() {
   };
 
   const selectSample = (category: SampleCategory, text: string) => {
+    setInputMode("single");
     setRawReview(text);
     setSelectedSample(category);
     setError("");
-    void runAnalysis(text);
   };
 
   const currentTheme = mounted ? (theme ?? "dark") : "dark";
@@ -1260,96 +1266,56 @@ export default function Home() {
   const viewCategory = viewResult.category.toLowerCase();
 
   return (
-    <main className="dashboard-shell relative min-h-screen overflow-hidden bg-[#fafafa] text-zinc-900 transition-colors dark:bg-[#09090b] dark:text-zinc-100">
+    <main className="dashboard-shell relative min-h-screen overflow-x-clip bg-[#f1f5f9] text-zinc-900 transition-colors dark:bg-[#07090d] dark:text-zinc-100">
       <div
         aria-hidden="true"
-        className="dashboard-ambient pointer-events-none absolute inset-0"
+        className="dashboard-ambient pointer-events-none absolute inset-0 z-0 overflow-hidden"
       />
+      <div aria-hidden="true" className="blueprint-frame absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        <span className="blueprint-rail rail-left" />
+        <span className="blueprint-rail rail-right" />
+        <span className="blueprint-hatch hatch-top-right" />
+        <span className="blueprint-hatch hatch-bottom-left" />
+      </div>
 
-      <header className="dashboard-header sticky top-0 z-30 border-b border-zinc-200/80 bg-white/80 backdrop-blur-md dark:border-white/10 dark:bg-zinc-950/80">
-        <div className="mx-auto flex max-w-[1500px] flex-col gap-4 px-5 py-4 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-10">
+      <div className="dashboard-header-wrap sticky top-4 z-40 mx-auto mt-4 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <header className="dashboard-header relative flex h-14 w-full items-center justify-between gap-3 rounded-lg border border-zinc-200/80 bg-white/95 px-4 dark:border-white/10 dark:bg-[#0e1116]/95">
+        <div className="dashboard-header-inner flex h-full w-full items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3.5">
-            <div className="relative flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-600 to-sky-500 shadow-lg shadow-purple-500/20">
-              <Sparkles aria-hidden="true" className="text-white" size={21} />
+            <div className="brand-mark relative flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-md dark:bg-sky-400 dark:text-zinc-950">
+              <Hexagon aria-hidden="true" size={23} strokeWidth={2.2} />
             </div>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <h1 className="font-serif text-lg font-normal tracking-wide text-zinc-900 dark:text-zinc-100 sm:text-xl">
-                  Trợ Lý CSKH AI
+                <h1 className="text-base font-semibold tracking-tight text-slate-900 dark:text-white sm:text-lg">
+                  Trợ Lý CSKH <span className="text-blue-600 dark:text-sky-400">AI</span>
                 </h1>
-                <span className="dashboard-chip rounded-full border border-zinc-200 bg-white/80 px-2.5 py-1 text-[10px] font-semibold text-zinc-500 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300">
+                <span className="dashboard-chip hidden rounded-full border border-zinc-200 bg-white px-2.5 py-1 text-[10px] font-semibold text-zinc-500 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300 sm:inline-flex">
                   v1.0 · Groq &amp; Supabase
                 </span>
               </div>
-              <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="mt-0.5 hidden text-[11px] text-zinc-500 dark:text-zinc-400 sm:block">
                 Phân tích phản hồi · Đối chiếu SOP · Đề xuất hỗ trợ
               </p>
             </div>
+            <button
+              type="button"
+              aria-label={mobileMenuOpen ? "Đóng menu điều hướng" : "Mở menu điều hướng"}
+              aria-expanded={mobileMenuOpen}
+              onClick={() => setMobileMenuOpen((open) => !open)}
+              className="mobile-menu-toggle ml-auto inline-flex size-10 items-center justify-center rounded-lg border border-zinc-200 text-zinc-700 dark:border-white/10 dark:text-zinc-200"
+            >
+              {mobileMenuOpen ? <X aria-hidden="true" size={18} /> : <Menu aria-hidden="true" size={18} />}
+            </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 pl-14 lg:pl-0">
-            <div
-              className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-xs font-medium ${
-                backendOnline === true
-                  ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
-                  : backendOnline === false
-                    ? "border-rose-500/20 bg-rose-500/10 text-rose-700 dark:text-rose-300"
-                    : "border-zinc-200 bg-zinc-100/80 text-zinc-500 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-400"
-              }`}
-              role="status"
-              aria-live="polite"
-            >
-              <span
-                className={`size-2 rounded-full ${
-                  backendOnline === true
-                    ? "animate-pulse bg-emerald-400 shadow-[0_0_12px_3px_rgba(52,211,153,0.4)]"
-                    : backendOnline === false
-                      ? "bg-rose-400"
-                      : "animate-pulse bg-zinc-400"
-                }`}
-              />
-              {backendOnline === true
-                ? "Hệ thống sẵn sàng"
-                : backendOnline === false
-                  ? "Máy chủ chưa kết nối"
-                  : "Đang kiểm tra hệ thống"}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <div
-                className="inline-flex items-center gap-2 rounded-full border border-purple-300/50 bg-purple-500/10 px-3 py-2 text-xs font-semibold text-purple-700 dark:border-purple-400/20 dark:text-purple-200"
-                aria-label={`Tổng số case đã phân tích: ${
-                  analyticsLoaded ? analytics.total_cases : "chưa tải"
-                }`}
-                title="Tổng số case phân tích đã lưu trên Supabase"
-              >
-                <ClipboardList aria-hidden="true" size={14} />
-                <span>
-                  {analyticsLoaded
-                    ? `${analytics.total_cases.toLocaleString("vi-VN")} case`
-                    : "— case"}
-                </span>
-              </div>
-              <div
-                className="inline-flex items-center gap-2 rounded-full border border-sky-300/50 bg-sky-500/10 px-3 py-2 text-xs font-semibold text-sky-700 dark:border-sky-400/20 dark:text-sky-200"
-                aria-label={`Thời gian phản hồi trung bình: ${
-                  analyticsLoaded
-                    ? formatExecutionTime(analytics.avg_latency_ms)
-                    : "chưa tải"
-                }`}
-              >
-                <Clock3 aria-hidden="true" size={14} />
-                <span>
-                  TB{" "}
-                  {analyticsLoaded
-                    ? formatExecutionTime(analytics.avg_latency_ms)
-                    : "—"}
-                </span>
-              </div>
+          <div className={`header-controls dashboard-controls flex items-center justify-end gap-2 ${mobileMenuOpen ? "is-open" : ""}`}>
+            <div className="header-actions flex flex-nowrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => {
                   setHistoryOpen(true);
+                  setMobileMenuOpen(false);
                   void loadAnalytics();
                 }}
                 aria-label="Mở lịch sử phân tích"
@@ -1360,7 +1326,10 @@ export default function Home() {
               </button>
               <button
                 type="button"
-                onClick={openSopManager}
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  openSopManager();
+                }}
                 aria-label="Mở quản lý SOP"
                 className="inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-full border border-emerald-300/50 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-700 transition hover:border-emerald-400 hover:bg-emerald-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 dark:border-emerald-400/20 dark:text-emerald-200"
               >
@@ -1371,10 +1340,9 @@ export default function Home() {
 
             <div
               aria-label="Chọn giao diện"
-              className="theme-switcher relative grid grid-cols-3 items-center rounded-xl border border-zinc-200 bg-zinc-100/80 p-1 dark:border-white/10 dark:bg-white/[0.04]"
-              data-active={hoveredTab ?? currentTheme}
+              className="theme-switcher relative grid min-w-[276px] shrink-0 grid-cols-3 items-center rounded-xl border border-zinc-200 bg-zinc-100/80 p-1 dark:border-white/10 dark:bg-white/[0.04]"
+              data-active={currentTheme}
               role="group"
-              onMouseLeave={() => setHoveredTab(null)}
             >
               <span className="theme-switcher-indicator" aria-hidden="true" />
               {(
@@ -1384,23 +1352,22 @@ export default function Home() {
                   { value: "system", label: "Hệ thống", icon: Monitor },
                 ] as const
               ).map(({ value, label, icon: Icon }) => {
-                const isHighlighted = (hoveredTab ?? currentTheme) === value;
+                const isSelected = currentTheme === value;
                 return (
                   <button
                     key={value}
                     type="button"
                     aria-label={`Giao diện ${label.toLowerCase()}`}
-                    aria-pressed={currentTheme === value}
-                    onMouseEnter={() => setHoveredTab(value)}
+                    aria-pressed={isSelected}
                     onClick={() => setTheme(value satisfies ThemeMode)}
-                    className={`theme-switcher-option relative z-10 inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2.5 text-[11px] font-semibold transition-all duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/60 sm:px-3 ${
-                      isHighlighted
+                    className={`theme-switcher-option relative z-10 flex min-h-9 w-full cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-medium transition-colors duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/60 ${
+                      isSelected
                         ? "text-zinc-900 dark:text-white"
-                        : "text-zinc-500 dark:text-zinc-400"
+                        : "text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-100"
                     }`}
                   >
                     <Icon aria-hidden="true" size={14} />
-                    <span className="hidden sm:inline">{label}</span>
+                    <span>{label}</span>
                   </button>
                 );
               })}
@@ -1408,58 +1375,79 @@ export default function Home() {
           </div>
         </div>
       </header>
+      </div>
 
-      {error && (
-        <div className="fixed right-4 top-24 z-50 w-[calc(100%-2rem)] max-w-md animate-in slide-in-from-top-2 rounded-2xl border border-rose-400/25 bg-white/95 p-4 text-zinc-800 shadow-[0_12px_40px_rgba(0,0,0,0.18)] backdrop-blur-xl dark:bg-zinc-900/95 dark:text-zinc-100">
-          <div className="flex items-start gap-3">
-            <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-300">
-              <AlertCircle aria-hidden="true" size={17} />
-            </span>
-            <p className="flex-1 text-sm leading-6" role="alert">
-              {error}
-            </p>
-            <button
-              type="button"
-              aria-label="Đóng thông báo lỗi"
-              onClick={() => setError("")}
-              className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-zinc-400 transition duration-150 ease-out hover:bg-zinc-100 hover:text-zinc-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/50 dark:hover:bg-white/10 dark:hover:text-zinc-200"
-            >
-              <X aria-hidden="true" size={16} />
-            </button>
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 pb-8 pt-0 sm:px-6 lg:px-8">
+        <div className="hero-workbench-flow flex w-full flex-col">
+        <section className="aurora-hero hero-content relative flex flex-col items-center gap-3.5 px-2 pt-6 text-center sm:px-6 sm:pt-8">
+          <div className="hero-badge mx-auto inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold">
+            <Sparkles aria-hidden="true" size={15} />
+            Hệ thống điều phối đa luồng Agentic RAG
           </div>
-        </div>
-      )}
-
-      <div
-        className="relative z-10 mx-auto flex w-full max-w-[1500px] flex-col gap-6 px-5 py-6 sm:px-8 lg:gap-8 lg:px-10 lg:py-10"
-      >
-        <section className="aurora-hero relative overflow-hidden rounded-3xl border border-indigo-200/60 px-5 py-6 shadow-[0_12px_42px_rgba(99,102,241,0.06)] backdrop-blur-xl dark:border-white/[0.08] sm:px-8 sm:py-8">
-          <div
-            aria-hidden="true"
-            className="absolute -right-10 -top-20 size-64 rounded-full bg-cyan-400/10 blur-3xl"
-          />
-          <p className="relative text-[10px] font-semibold uppercase tracking-[0.22em] text-indigo-600 dark:text-indigo-300">
-            HỆ THỐNG HỖ TRỢ ĐA TÁC TỬ
-          </p>
-          <h2 className="relative mt-2 max-w-3xl text-balance text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-3xl">
-            Trợ Lý Điều Phối &amp; Phản Hồi{" "}
-            <span className="aurora-gradient-text">CSKH Thông Minh</span>
+          <h2 className="relative mx-auto max-w-4xl text-balance text-[32px] font-medium leading-[1.12] tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-[54px]">
+            Điều phối &amp; Phản hồi CSKH
+            <span className="aurora-gradient-text mt-1 block">Chuẩn xác tức thì.</span>
           </h2>
-          <div className="relative mt-5 flex flex-wrap gap-2">
+          <p className="mx-auto max-w-[540px] text-sm leading-6 text-slate-600 dark:text-zinc-400">
+            Nhập yêu cầu hoặc tải tệp khiếu nại của khách hàng — hệ thống tự động đối chiếu quy chuẩn SOP nội bộ và soạn thảo câu phản hồi chính xác.
+          </p>
+          <div className="hero-perks flex flex-wrap justify-center gap-2">
             {[
-              "⚡ Tốc độ < 10s",
-              "📚 Chuẩn hóa SOP",
-              "🛡️ Bảo mật Guardrails",
+              "Đối chiếu SOP tự động",
+              "Phân tích đa tác nhân",
+              "Phản hồi chuẩn xác tức thì",
             ].map((feature) => (
-              <span key={feature} className="aurora-feature-badge">
+              <span key={feature} className="hero-perk inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-medium">
+                <Check aria-hidden="true" size={13} />
                 {feature}
               </span>
             ))}
           </div>
+          <div className="telemetry-strip mx-auto inline-flex flex-wrap items-center justify-center gap-3 rounded-full border px-4 py-2 text-[11px] font-medium">
+            <span className="inline-flex items-center gap-2">
+              <span
+                className={`size-2 rounded-full ${
+                  backendOnline === true
+                    ? "bg-emerald-500"
+                    : backendOnline === false
+                      ? "bg-rose-500"
+                      : "bg-slate-400"
+                }`}
+              />
+              {backendOnline === true
+                ? "Hệ thống sẵn sàng"
+                : backendOnline === false
+                  ? "Máy chủ chưa kết nối"
+                  : "Đang kiểm tra hệ thống"}
+            </span>
+            <span className="telemetry-divider" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5">
+              <ClipboardList aria-hidden="true" size={13} />
+              {analyticsLoaded
+                ? `${analytics.total_cases.toLocaleString("vi-VN")} case đã xử lý`
+                : "Đang tải số liệu"}
+            </span>
+            <span className="telemetry-divider" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5">
+              <Zap aria-hidden="true" size={13} />
+              TB{" "}
+              {analyticsLoaded
+                ? formatExecutionTime(analytics.avg_latency_ms)
+                : "—"}
+            </span>
+          </div>
+          <div aria-hidden="true" className="blueprint-divider relative mt-1.5 mb-5 w-full -mx-2 sm:-mx-6">
+            <span className="blueprint-divider-anchor blueprint-divider-anchor-left" />
+            <span className="blueprint-divider-anchor blueprint-divider-anchor-right" />
+          </div>
         </section>
 
-        <aside className="contents">
-          <section className={`${panelClass} overflow-hidden`}>
+        <div className="workbench-grid grid grid-cols-1 gap-5 lg:grid-cols-12">
+          <section className={`${panelClass} glass-panel workbench-input relative overflow-hidden lg:col-span-7`}>
+            <span aria-hidden="true" className="corner-bracket corner-top-left" />
+            <span aria-hidden="true" className="corner-bracket corner-top-right" />
+            <span aria-hidden="true" className="corner-bracket corner-bottom-left" />
+            <span aria-hidden="true" className="corner-bracket corner-bottom-right" />
             <div className={`flex items-start gap-3.5 border-b ${subtleBorderClass} px-5 py-5 sm:px-6`}>
               <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">
                 <MessageSquareText aria-hidden="true" size={19} />
@@ -1475,27 +1463,35 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="flex gap-2 border-b border-zinc-200/80 px-5 pt-4 dark:border-white/10 sm:px-6">
-              {[
-                { value: "single" as const, label: "Nhập đơn lẻ", icon: MessageSquareText },
-                { value: "batch" as const, label: "Tải lên CSV", icon: FileText },
-              ].map(({ value, label, icon: Icon }) => (
-                <button
-                  key={value}
-                  type="button"
-                  disabled={isLoading || batchRunning}
-                  onClick={() => setInputMode(value)}
-                  aria-pressed={inputMode === value}
-                  className={`inline-flex min-h-10 items-center gap-2 border-b-2 px-3 py-2 text-xs font-semibold transition ${
-                    inputMode === value
-                      ? "border-indigo-500 text-indigo-600 dark:text-indigo-300"
-                      : "border-transparent text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200"
-                  } disabled:cursor-not-allowed disabled:opacity-50`}
-                >
-                  <Icon aria-hidden="true" size={15} />
-                  {label}
-                </button>
-              ))}
+            <div className="workbench-tabs px-5 pt-4 sm:px-6">
+              <div
+                aria-label="Chế độ nhập liệu"
+                className="segmented-control relative inline-grid w-auto min-w-[230px] grid-cols-2 items-center rounded-lg border p-0.5"
+                data-active={inputMode}
+                role="group"
+              >
+                <span className="segmented-indicator" aria-hidden="true" />
+                {[
+                  { value: "single" as const, label: "Nhập đơn lẻ", icon: MessageSquareText },
+                  { value: "batch" as const, label: "Tải lên CSV", icon: FileText },
+                ].map(({ value, label, icon: Icon }) => (
+                  <button
+                    key={value}
+                    type="button"
+                    disabled={isLoading || batchRunning}
+                    onClick={() => setInputMode(value)}
+                    aria-pressed={inputMode === value}
+                    className={`relative z-10 flex min-h-8 w-full cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 ${
+                      inputMode === value
+                        ? "text-blue-700 dark:text-sky-300"
+                        : "text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-100"
+                    }`}
+                  >
+                    <Icon aria-hidden="true" size={14} />
+                    {label}
+                  </button>
+                ))}
+              </div>
             </div>
 
             {inputMode === "single" ? (
@@ -1529,36 +1525,11 @@ export default function Home() {
                 </p>
               </div>
 
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-                <div className="min-w-0 flex-1">
-                  <p className="mb-2.5 text-xs font-semibold text-zinc-700 dark:text-zinc-300">
-                    👉 Bấm chọn mẫu thử nghiệm nhanh:
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {samples.map(({ label, category: sampleCategory, emoji, text }) => (
-                      <button
-                        key={sampleCategory}
-                        type="button"
-                        disabled={isLoading}
-                        aria-pressed={selectedSample === sampleCategory}
-                        onClick={() => selectSample(sampleCategory, text)}
-                        className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-2 text-[11px] font-medium transition-all duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/50 disabled:cursor-not-allowed disabled:opacity-50 ${
-                          selectedSample === sampleCategory
-                            ? "border-purple-400/50 bg-purple-500/10 text-purple-700 shadow-[0_0_18px_rgba(168,85,247,0.12)] dark:text-purple-200"
-                            : "border-zinc-200 bg-white/70 text-zinc-600 hover:border-purple-400/50 hover:bg-purple-500/5 hover:text-purple-700 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-300 dark:hover:border-purple-400/50 dark:hover:bg-purple-500/10 dark:hover:text-purple-200"
-                        }`}
-                      >
-                        <span aria-hidden="true">{emoji}</span>
-                        {label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
+              <div className="flex justify-end">
                 <button
                   type="submit"
                   disabled={isLoading || !rawReview.trim()}
-                  className="group relative flex min-h-11 w-full shrink-0 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-500/30 transition-all duration-150 ease-out hover:-translate-y-0.5 hover:shadow-xl hover:shadow-indigo-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-zinc-950 disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto"
+                  className="primary-action group relative flex min-h-11 w-full shrink-0 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl px-5 py-3 text-sm font-bold transition-all duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-zinc-950 disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto"
                 >
                   <span
                     aria-hidden="true"
@@ -1577,7 +1548,7 @@ export default function Home() {
                     ) : (
                       <>
                         <Sparkles aria-hidden="true" size={17} />
-                        Phân Tích Ngay
+                        Phân tích phản hồi
                         <ArrowUpRight
                           aria-hidden="true"
                           className="transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -1641,7 +1612,7 @@ export default function Home() {
                         type="button"
                         onClick={() => void runBatchAnalysis()}
                         disabled={batchRunning}
-                        className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-600 px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-indigo-500/20 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="primary-action inline-flex min-h-10 items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {batchRunning ? (
                           <LoaderCircle aria-hidden="true" className="animate-spin" size={15} />
@@ -1682,7 +1653,7 @@ export default function Home() {
                               <td className="max-w-[240px] px-3 py-3 leading-5">{row.raw_review}</td>
                               <td className="px-3 py-3">
                                 {row.result ? (
-                                  <span className={`inline-flex rounded-full border px-2 py-1 font-semibold ${categoryStyles[row.result.category.toLowerCase()] ?? "border-zinc-300 bg-zinc-100 text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"}`}>
+                                  <span className={`${statusBadgeClass} border font-semibold ${categoryStyles[row.result.category.toLowerCase()] ?? "border-zinc-300 bg-zinc-100 text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"}`}>
                                     {categoryLabels[row.result.category.toLowerCase()] ?? row.result.category}
                                   </span>
                                 ) : row.status === "error" ? (
@@ -1696,7 +1667,7 @@ export default function Home() {
                               </td>
                               <td className="px-3 py-3">
                                 {row.result ? (
-                                  <span className={`inline-flex rounded-full border px-2 py-1 font-semibold ${urgencyStyles[row.result.urgency_level.toLowerCase()] ?? "border-zinc-300 bg-zinc-100 text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"}`}>
+                                  <span className={`${statusBadgeClass} whitespace-nowrap border font-semibold ${urgencyStyles[row.result.urgency_level.toLowerCase()] ?? "border-zinc-300 bg-zinc-100 text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"}`}>
                                     {urgencyLabels[row.result.urgency_level.toLowerCase()] ?? row.result.urgency_level}
                                   </span>
                                 ) : "—"}
@@ -1740,16 +1711,98 @@ export default function Home() {
             )}
           </section>
 
-        </aside>
+          <aside className="workbench-sidebar space-y-5 lg:col-span-5">
+            <section className={`${panelClass} glass-panel quick-presets p-5 sm:p-6`}>
+              <div className="mb-4 flex items-start justify-between gap-3">
+                <div>
+                  <p className="section-kicker">01 / QUICK TEST PRESETS</p>
+                  <h2 className={`mt-1 text-sm font-semibold ${headingClass}`}>
+                    Kịch bản mẫu kiểm thử nhanh
+                  </h2>
+                </div>
+                <span className="count-badge">{samples.length}</span>
+              </div>
+              <div className="space-y-2">
+                {samples.map(({ label, category: sampleCategory, emoji, text }) => (
+                  <button
+                    key={sampleCategory}
+                    type="button"
+                    disabled={isLoading || batchRunning}
+                    aria-pressed={selectedSample === sampleCategory}
+                    onClick={() => selectSample(sampleCategory, text)}
+                    className={`quick-preset flex w-full items-start gap-3 rounded-xl border p-3 text-left transition ${
+                      selectedSample === sampleCategory
+                        ? "quick-preset-selected"
+                        : ""
+                    } disabled:cursor-not-allowed disabled:opacity-50`}
+                  >
+                    <span className="preset-icon" aria-hidden="true">{emoji}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className={`block text-xs font-semibold ${headingClass}`}>{label}</span>
+                      <span className={`mt-1 block line-clamp-2 text-[11px] leading-5 ${secondaryClass}`}>
+                        {text}
+                      </span>
+                    </span>
+                    <ArrowUpRight aria-hidden="true" className="preset-arrow mt-0.5 shrink-0" size={14} />
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            <section className={`${panelClass} glass-panel pipeline-panel p-5 sm:p-6`}>
+              <div className="mb-5">
+                <p className="section-kicker">02 / AGENTIC RAG FLOW</p>
+                <h2 className={`mt-1 text-sm font-semibold ${headingClass}`}>
+                  Kiến trúc xử lý
+                </h2>
+              </div>
+              <ol className="pipeline-list">
+                {[
+                  {
+                    icon: BadgeCheck,
+                    title: "Phân loại & Trích xuất ý định",
+                    detail: "Nhận diện chủ đề, mức độ và tín hiệu chính.",
+                  },
+                  {
+                    icon: Database,
+                    title: "Truy xuất đối chiếu SOP",
+                    detail: "Tìm quy trình liên quan trong tri thức nội bộ.",
+                  },
+                  {
+                    icon: ShieldCheck,
+                    title: "Tổng hợp & Kiểm duyệt phản hồi",
+                    detail: "Soạn câu trả lời rõ ràng, đúng chính sách.",
+                  },
+                ].map(({ icon: Icon, title, detail }, index) => (
+                  <li className="pipeline-step" key={title}>
+                    <span className="pipeline-index">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="pipeline-icon">
+                      <Icon aria-hidden="true" size={16} />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className={`block text-xs font-semibold ${headingClass}`}>{title}</span>
+                      <span className={`mt-1 block text-[11px] leading-5 ${secondaryClass}`}>{detail}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          </aside>
+        </div>
+        </div>
 
         <section
           ref={resultsRef}
           aria-live="polite"
-          className="min-w-0 scroll-mt-24"
+          className="result-section min-w-0 scroll-mt-24"
         >
           {isLoading || result ? (
-            <div className="space-y-5">
-              <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+            <div className="result-bento glass-panel relative p-4 sm:p-5">
+              <span aria-hidden="true" className="corner-bracket corner-top-left" />
+              <span aria-hidden="true" className="corner-bracket corner-top-right" />
+              <span aria-hidden="true" className="corner-bracket corner-bottom-left" />
+              <span aria-hidden="true" className="corner-bracket corner-bottom-right" />
+              <div className="result-heading flex flex-col gap-1 px-4 pt-1 sm:flex-row sm:items-end sm:justify-between sm:px-5">
                 <div>
                   <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-300">
                     {isLoading ? "Đang phân tích phản hồi" : "Kết quả phân tích"}
@@ -1765,14 +1818,16 @@ export default function Home() {
 
               {viewResult.safety_warning && (
                 <p
-                  className="rounded-xl border border-amber-400/25 bg-amber-500/10 px-4 py-3 text-sm leading-6 text-amber-800 dark:text-amber-200"
+                  className="result-warning rounded-xl border border-amber-400/25 bg-amber-500/10 px-4 py-3 text-sm leading-6 text-amber-800 dark:text-amber-200"
                   role="alert"
                 >
                   {viewResult.safety_warning}
                 </p>
               )}
 
-              <div className="grid gap-3 sm:grid-cols-3">
+              <div className="result-workbench-grid grid grid-cols-1 items-stretch gap-x-5 gap-y-4 lg:grid-cols-12">
+              <div className="result-left-column flex h-auto min-h-0 flex-col gap-4 self-start">
+              <div className="result-overview grid h-auto min-h-0 w-full gap-3 self-start sm:grid-cols-3">
                 <article className={`${panelClass} relative overflow-hidden p-4`}>
                   <div
                     aria-hidden="true"
@@ -1796,7 +1851,7 @@ export default function Home() {
                         {formatExecutionTime(viewResult.execution_time_ms)}
                       </p>
                       <span
-                        className={`relative mt-2 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-semibold ${
+                        className={`${statusBadgeClass} relative mt-2 gap-1.5 border text-[10px] font-semibold ${
                           viewResult.is_cached
                             ? "animate-pulse border-cyan-400/20 bg-cyan-400/10 text-cyan-700 shadow-[0_0_16px_rgba(34,211,238,0.10)] dark:text-cyan-300"
                             : "border-emerald-400/20 bg-emerald-400/10 text-emerald-700 dark:text-emerald-300"
@@ -1829,7 +1884,7 @@ export default function Home() {
                   {viewResult.category ? (
                     <>
                       <span
-                        className={`mt-4 inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold ${
+                        className={`${statusBadgeClass} mt-4 border text-xs font-semibold ${
                           categoryStyles[viewCategory] ??
                           "border-zinc-300 bg-zinc-100 text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
                         }`}
@@ -1868,7 +1923,7 @@ export default function Home() {
                   {viewResult.urgency_level ? (
                     <>
                       <span
-                        className={`mt-4 inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold ${
+                        className={`${statusBadgeClass} mt-4 whitespace-nowrap border text-xs font-semibold ${
                           urgencyStyles[viewUrgency] ??
                           "border-zinc-300 bg-zinc-100 text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
                         }`}
@@ -1885,148 +1940,11 @@ export default function Home() {
                 </article>
               </div>
 
-              <div className="grid gap-4 lg:grid-cols-2">
-                <article className={`${panelClass} p-5 sm:p-6`}>
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex size-8 items-center justify-center rounded-xl border border-amber-400/15 bg-amber-400/10 text-amber-600 dark:text-amber-300">
-                      <ClipboardList aria-hidden="true" size={16} />
-                    </div>
-                    <h3 className={`text-sm font-semibold ${headingClass}`}>
-                      Tóm tắt sự cố
-                    </h3>
-                  </div>
-                  {viewResult.issue_summary ? (
-                    <p className={`mt-4 text-sm leading-7 ${secondaryClass}`}>
-                      {viewResult.issue_summary}
-                    </p>
-                  ) : (
-                    <div className="mt-5 space-y-2" aria-label="Đang tải tóm tắt sự cố">
-                      <div className="dashboard-skeleton h-4 w-full rounded" />
-                      <div className="dashboard-skeleton h-4 w-4/5 rounded" />
-                    </div>
-                  )}
-                </article>
-
-                <article className={`${panelClass} p-5 sm:p-6`}>
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex size-8 items-center justify-center rounded-xl border border-emerald-400/15 bg-emerald-400/10 text-emerald-600 dark:text-emerald-300">
-                      <Check aria-hidden="true" size={17} />
-                    </div>
-                    <h3 className={`text-sm font-semibold ${headingClass}`}>
-                      Hướng giải pháp đề xuất
-                    </h3>
-                  </div>
-                  {isLoading ? (
-                    <div className="mt-5 space-y-3" aria-label="Đang tải hướng giải pháp">
-                      {[1, 2, 3].map((step) => (
-                        <div key={step} className="flex items-center gap-3">
-                          <div className="dashboard-skeleton size-5 rounded-full" />
-                          <div className="dashboard-skeleton h-4 flex-1 rounded" />
-                        </div>
-                      ))}
-                    </div>
-                  ) : viewResult.proposed_solution.length > 0 ? (
-                    <ol className="mt-4 space-y-3">
-                      {viewResult.proposed_solution.map((step, index) => (
-                        <li
-                          key={`${index}-${step}`}
-                          className={`flex gap-3 text-sm leading-6 ${secondaryClass}`}
-                        >
-                          <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-emerald-500/15 bg-emerald-500/10 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
-                            {index + 1}
-                          </span>
-                          {step}
-                        </li>
-                      ))}
-                    </ol>
-                  ) : (
-                    <p className={`mt-4 text-sm ${secondaryClass}`}>
-                      Chưa có giải pháp được đề xuất.
-                    </p>
-                  )}
-                </article>
-              </div>
-
-              <article className={`${panelClass} p-5 sm:p-6`}>
-                <div className="flex items-center gap-2.5">
-                  <div className="flex size-8 items-center justify-center rounded-xl border border-violet-400/15 bg-violet-500/10 text-violet-600 dark:text-violet-300">
-                    <Sparkles aria-hidden="true" size={16} />
-                  </div>
-                  <div>
-                    <h3 className={`text-sm font-semibold ${headingClass}`}>
-                      Nhật ký Agent
-                    </h3>
-                    <p className={`mt-0.5 text-xs ${secondaryClass}`}>
-                      Các bước thực hiện, tra cứu và tự kiểm duyệt
-                    </p>
-                  </div>
-                </div>
-                {!isLoading && viewResult.agent_steps.length > 0 ? (
-                  <ol className="mt-4 space-y-3">
-                    {viewResult.agent_steps.map((step, index) => (
-                      <li
-                        key={`${step.step}-${index}`}
-                        className="flex items-start gap-3"
-                      >
-                        <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border border-violet-500/15 bg-violet-500/10 text-[10px] font-semibold text-violet-700 dark:text-violet-300">
-                          {index + 1}
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className={`text-sm font-medium ${headingClass}`}>
-                              {agentStepLabels[step.step] ?? step.step}
-                            </span>
-                            <span className="rounded-full border border-zinc-200 bg-zinc-100 px-2 py-0.5 text-[10px] font-medium text-zinc-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300">
-                              {agentStatusLabels[step.status] ?? step.status}
-                            </span>
-                          </div>
-                          <p className={`mt-1 text-xs leading-5 ${secondaryClass}`}>
-                            {step.detail}
-                          </p>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                ) : (
-                  isLoading ? (
-                    <div className="mt-5 space-y-3" aria-label="Đang tải nhật ký Agent">
-                      {[1, 2].map((step) => (
-                        <div key={step} className="flex items-center gap-3">
-                          <div className="dashboard-skeleton size-6 rounded-full" />
-                          <div className="dashboard-skeleton h-4 flex-1 rounded" />
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className={`mt-4 text-sm ${secondaryClass}`}>
-                      Kết quả này chưa có nhật ký Agent.
-                    </p>
-                  )
-                )}
-              </article>
-
-              {isLoading && (
-                <div
-                  className="w-full"
-                  role="progressbar"
-                  aria-label="Tiến độ phân tích phản hồi"
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-valuenow={Math.round(progress)}
-                >
-                  <div className="h-2 overflow-hidden rounded-full bg-zinc-200/80 dark:bg-white/10">
-                    <div
-                      className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 transition-[width] duration-150 ease-out"
-                      style={{ width: `${progress}%` }}
-                    />
-                  </div>
-                  <p className={`mt-2 text-right text-xs font-medium ${secondaryClass}`}>
-                    {Math.round(progress)}%
-                  </p>
-                </div>
-              )}
-
-              <article className={`${panelClass} overflow-hidden`}>
+              <article className={`result-draft ${panelClass} relative flex flex-col overflow-visible`}>
+                <span aria-hidden="true" className="corner-bracket corner-top-left" />
+                <span aria-hidden="true" className="corner-bracket corner-top-right" />
+                <span aria-hidden="true" className="corner-bracket corner-bottom-left" />
+                <span aria-hidden="true" className="corner-bracket corner-bottom-right" />
                 <div className="flex flex-col gap-3 border-b border-zinc-200/80 bg-zinc-100/60 px-5 py-4 dark:border-white/10 dark:bg-white/[0.025] sm:flex-row sm:items-center sm:justify-between sm:px-6">
                   <div className="flex items-center gap-2.5">
                     <div className="flex size-9 items-center justify-center rounded-xl border border-indigo-400/15 bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">
@@ -2041,7 +1959,7 @@ export default function Home() {
                       </p>
                     </div>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
                     <button
                       type="button"
                       onClick={() => void handleFeedback("like")}
@@ -2049,7 +1967,7 @@ export default function Home() {
                         feedbackSubmitting !== null || !editedDraft.trim()
                       }
                       aria-label="Đánh giá bản nháp phù hợp"
-                      className="inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-emerald-400/25 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-700 transition duration-150 ease-out hover:border-emerald-400/50 hover:bg-emerald-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 disabled:cursor-not-allowed disabled:opacity-50 dark:text-emerald-200"
+                      className="inline-flex min-h-8 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-emerald-400/25 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-700 transition-all duration-150 ease-out hover:-translate-y-px hover:border-emerald-400/50 hover:bg-emerald-500/15 hover:shadow-md active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 disabled:cursor-not-allowed disabled:opacity-50 dark:text-emerald-200"
                     >
                       {feedbackSubmitting === "like" ? (
                         <LoaderCircle
@@ -2069,7 +1987,7 @@ export default function Home() {
                         feedbackSubmitting !== null || !editedDraft.trim()
                       }
                       aria-label="Đánh giá bản nháp chưa phù hợp"
-                      className="inline-flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-rose-400/25 bg-rose-500/10 px-3 py-2 text-xs font-semibold text-rose-700 transition duration-150 ease-out hover:border-rose-400/50 hover:bg-rose-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/50 disabled:cursor-not-allowed disabled:opacity-50 dark:text-rose-200"
+                      className="inline-flex min-h-8 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-rose-400/25 bg-rose-500/10 px-3 py-1.5 text-xs font-semibold text-rose-700 transition-all duration-150 ease-out hover:-translate-y-px hover:border-rose-400/50 hover:bg-rose-500/15 hover:shadow-md active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/50 disabled:cursor-not-allowed disabled:opacity-50 dark:text-rose-200"
                     >
                       {feedbackSubmitting === "dislike" ? (
                         <LoaderCircle
@@ -2086,7 +2004,7 @@ export default function Home() {
                       type="button"
                       onClick={handleCopy}
                       disabled={isLoading || !editedDraft.trim()}
-                      className={`inline-flex min-h-9 cursor-pointer items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-all duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 ${
+                      className={`inline-flex min-h-8 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all duration-150 ease-out hover:-translate-y-px hover:shadow-md active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 ${
                         copied
                           ? "border-emerald-400/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
                           : "border-indigo-400/25 bg-indigo-500/10 text-indigo-700 hover:border-indigo-400/50 hover:bg-indigo-500/15 dark:text-indigo-200"
@@ -2105,10 +2023,10 @@ export default function Home() {
                     </button>
                   </div>
                 </div>
-                <blockquote className="relative px-5 py-5 sm:px-6">
+                <blockquote className="relative flex min-h-[210px] flex-1 flex-col overflow-visible px-5 py-5 sm:px-6">
                   <span
                     aria-hidden="true"
-                    className="absolute left-5 top-3 font-serif text-5xl leading-none text-indigo-300/70 dark:text-indigo-400/30 sm:left-6"
+                    className="pointer-events-none absolute left-5 top-3 z-0 select-none font-serif text-4xl leading-none text-blue-600/20 dark:text-sky-400/25 sm:left-6"
                   >
                     “
                   </span>
@@ -2116,7 +2034,7 @@ export default function Home() {
                     streamDraft ? (
                       <div
                         aria-live="polite"
-                        className={`relative space-y-2.5 rounded-2xl border border-zinc-200/80 bg-slate-50/80 py-4 pl-10 pr-4 text-sm leading-7 ${secondaryClass} dark:border-white/[0.06] dark:bg-black/20`}
+                        className={`relative min-h-[210px] flex-1 space-y-2.5 rounded-2xl border border-zinc-200/80 bg-slate-50/80 py-4 pl-10 pr-4 text-sm leading-7 ${secondaryClass} dark:border-white/[0.06] dark:bg-black/20`}
                       >
                         {splitDraftParagraphs(streamDraft).map(
                           (paragraph, paragraphIndex) => (
@@ -2156,7 +2074,7 @@ export default function Home() {
                         value={editedDraft}
                         onChange={(event) => setEditedDraft(event.target.value)}
                         rows={5}
-                        className="relative w-full resize-y whitespace-pre-line rounded-2xl border border-zinc-200/80 bg-slate-50/80 py-4 pl-10 pr-4 text-sm leading-7 text-zinc-700 outline-none transition duration-150 ease-out focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/20 dark:border-white/[0.06] dark:bg-black/20 dark:text-zinc-300 dark:focus:border-indigo-400"
+                        className="relative min-h-[210px] w-full flex-1 resize-y whitespace-pre-line rounded-2xl border border-zinc-200/80 bg-slate-50/80 py-4 pl-10 pr-4 text-sm leading-7 text-zinc-700 outline-none transition duration-150 ease-out focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/20 dark:border-white/[0.06] dark:bg-black/20 dark:text-zinc-300 dark:focus:border-indigo-400"
                       />
                     </>
                   )}
@@ -2170,8 +2088,150 @@ export default function Home() {
                   )}
                 </blockquote>
               </article>
+              </div>
 
-              <article className={`${panelClass} overflow-hidden`}>
+              <div className="result-insights flex flex-col gap-4">
+                <article className={`result-incident ${panelClass} p-5 sm:p-6`}>
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex size-8 items-center justify-center rounded-xl border border-amber-400/15 bg-amber-400/10 text-amber-600 dark:text-amber-300">
+                      <ClipboardList aria-hidden="true" size={16} />
+                    </div>
+                    <h3 className={`text-sm font-semibold ${headingClass}`}>
+                      Tóm tắt sự cố
+                    </h3>
+                  </div>
+                  {viewResult.issue_summary ? (
+                    <p className={`mt-4 text-sm leading-7 ${secondaryClass}`}>
+                      {viewResult.issue_summary}
+                    </p>
+                  ) : (
+                    <div className="mt-5 space-y-2" aria-label="Đang tải tóm tắt sự cố">
+                      <div className="dashboard-skeleton h-4 w-full rounded" />
+                      <div className="dashboard-skeleton h-4 w-4/5 rounded" />
+                    </div>
+                  )}
+                </article>
+
+                <article className={`result-solution ${panelClass} p-5 sm:p-6`}>
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex size-8 items-center justify-center rounded-xl border border-emerald-400/15 bg-emerald-400/10 text-emerald-600 dark:text-emerald-300">
+                      <Check aria-hidden="true" size={17} />
+                    </div>
+                    <h3 className={`text-sm font-semibold ${headingClass}`}>
+                      Hướng giải pháp đề xuất
+                    </h3>
+                  </div>
+                  {isLoading ? (
+                    <div className="mt-5 space-y-3" aria-label="Đang tải hướng giải pháp">
+                      {[1, 2, 3].map((step) => (
+                        <div key={step} className="flex items-center gap-3">
+                          <div className="dashboard-skeleton size-5 rounded-full" />
+                          <div className="dashboard-skeleton h-4 flex-1 rounded" />
+                        </div>
+                      ))}
+                    </div>
+                  ) : viewResult.proposed_solution.length > 0 ? (
+                    <ol className="mt-4 space-y-3">
+                      {viewResult.proposed_solution.map((step, index) => (
+                        <li
+                          key={`${index}-${step}`}
+                          className={`flex gap-3 text-sm leading-6 ${secondaryClass}`}
+                        >
+                          <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-emerald-500/15 bg-emerald-500/10 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+                            {index + 1}
+                          </span>
+                          {step}
+                        </li>
+                      ))}
+                    </ol>
+                  ) : (
+                    <p className={`mt-4 text-sm ${secondaryClass}`}>
+                      Chưa có giải pháp được đề xuất.
+                    </p>
+                  )}
+                </article>
+              </div>
+
+              <article className={`result-agent ${panelClass} p-5 sm:p-6`}>
+                <div className="flex items-center gap-2.5">
+                  <div className="flex size-8 items-center justify-center rounded-xl border border-violet-400/15 bg-violet-500/10 text-violet-600 dark:text-violet-300">
+                    <Sparkles aria-hidden="true" size={16} />
+                  </div>
+                  <div>
+                    <h3 className={`text-sm font-semibold ${headingClass}`}>
+                      Nhật ký Agent
+                    </h3>
+                    <p className={`mt-0.5 text-xs ${secondaryClass}`}>
+                      Các bước thực hiện, tra cứu và tự kiểm duyệt
+                    </p>
+                  </div>
+                </div>
+                {!isLoading && viewResult.agent_steps.length > 0 ? (
+                  <ol className="mt-4 space-y-3">
+                    {viewResult.agent_steps.map((step, index) => (
+                      <li
+                        key={`${step.step}-${index}`}
+                        className="flex items-start gap-3"
+                      >
+                        <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border border-violet-500/15 bg-violet-500/10 text-[10px] font-semibold text-violet-700 dark:text-violet-300">
+                          {index + 1}
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className={`text-sm font-medium ${headingClass}`}>
+                              {agentStepLabels[step.step] ?? step.step}
+                            </span>
+                            <span className={`${statusBadgeClass} whitespace-nowrap border border-zinc-200 bg-zinc-100 text-[10px] font-medium text-zinc-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300`}>
+                              {agentStatusLabels[step.status] ?? step.status}
+                            </span>
+                          </div>
+                          <p className={`mt-1 text-xs leading-5 ${secondaryClass}`}>
+                            {step.detail}
+                          </p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                ) : (
+                  isLoading ? (
+                    <div className="mt-5 space-y-3" aria-label="Đang tải nhật ký Agent">
+                      {[1, 2].map((step) => (
+                        <div key={step} className="flex items-center gap-3">
+                          <div className="dashboard-skeleton size-6 rounded-full" />
+                          <div className="dashboard-skeleton h-4 flex-1 rounded" />
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className={`mt-4 text-sm ${secondaryClass}`}>
+                      Kết quả này chưa có nhật ký Agent.
+                    </p>
+                  )
+                )}
+              </article>
+
+              {isLoading && (
+                <div
+                  className="result-progress w-full"
+                  role="progressbar"
+                  aria-label="Tiến độ phân tích phản hồi"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={Math.round(progress)}
+                >
+                  <div className="h-2 overflow-hidden rounded-full bg-zinc-200/80 dark:bg-white/10">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 transition-[width] duration-150 ease-out"
+                      style={{ width: `${progress}%` }}
+                    />
+                  </div>
+                  <p className={`mt-2 text-right text-xs font-medium ${secondaryClass}`}>
+                    {Math.round(progress)}%
+                  </p>
+                </div>
+              )}
+
+              <article className={`result-sop ${panelClass} overflow-hidden`}>
                 <div className="flex items-center gap-3 px-5 py-4 sm:px-6">
                   <div className="flex size-9 items-center justify-center rounded-xl border border-cyan-400/15 bg-cyan-400/10 text-cyan-700 dark:text-cyan-300">
                     <Database aria-hidden="true" size={17} />
@@ -2184,7 +2244,7 @@ export default function Home() {
                       Quy trình liên quan từ Supabase Vector DB
                     </p>
                   </div>
-                  <span className="rounded-full border border-zinc-200 bg-zinc-100 px-2.5 py-1 text-[11px] font-medium text-zinc-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300">
+                  <span className={`${statusBadgeClass} whitespace-nowrap border border-zinc-200 bg-zinc-100 text-[11px] font-medium text-zinc-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-300`}>
                     {isLoading ? "Đang tải..." : `${viewResult.retrieved_sop.length} điều khoản`}
                   </span>
                 </div>
@@ -2242,14 +2302,16 @@ export default function Home() {
                 )}
               </article>
 
-              <p className={`flex items-center justify-center gap-1.5 py-1 text-[11px] ${secondaryClass}`}>
+              </div>
+
+              <p className={`result-complete flex items-center justify-center gap-1.5 py-1 text-[11px] ${secondaryClass}`}>
                 <Check aria-hidden="true" size={13} />
                 Phân tích hoàn tất · Đề xuất hỗ trợ nhân viên chăm sóc khách hàng
               </p>
             </div>
           ) : (
             <div
-              className={`${panelClass} flex min-h-[560px] flex-col items-center justify-center border-dashed bg-white/60 px-6 py-12 text-center dark:bg-zinc-900/35`}
+              className={`${panelClass} glass-panel flex min-h-[560px] flex-col items-center justify-center border-dashed bg-white/60 px-6 py-12 text-center dark:bg-zinc-900/35`}
             >
               <div className="relative flex size-16 items-center justify-center rounded-2xl border border-purple-400/20 bg-gradient-to-br from-indigo-500/10 to-pink-500/10 text-purple-600 shadow-[0_0_32px_rgba(168,85,247,0.08)] dark:text-purple-300">
                 <Sparkles aria-hidden="true" size={26} />
@@ -2262,7 +2324,7 @@ export default function Home() {
                 Chưa có dữ liệu
               </h2>
               <p className={`mt-2 max-w-md text-sm leading-6 ${secondaryClass}`}>
-                Vui lòng nhập phản hồi bên trái và nhấn Phân Tích Ngay.
+                Vui lòng nhập phản hồi và nhấn Phân tích phản hồi.
               </p>
               <div className="mt-8 grid w-full max-w-md grid-cols-3 gap-3">
                 {[
@@ -2292,7 +2354,7 @@ export default function Home() {
 
       {sopOpen && (
         <div
-          className="fixed inset-0 z-50 bg-zinc-950/55 backdrop-blur-sm"
+          className="fixed inset-0 z-50 bg-zinc-950/65"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) setSopOpen(false);
           }}
@@ -2495,7 +2557,7 @@ export default function Home() {
                         </div>
                         <div className="flex items-center gap-1.5">
                           <span
-                            className={`rounded-full border px-2.5 py-1 text-[10px] font-semibold ${
+                            className={`${statusBadgeClass} whitespace-nowrap border text-[10px] font-semibold ${
                               sop.category === "van_chuyen"
                                 ? "border-sky-400/20 bg-sky-500/10 text-sky-700 dark:text-sky-300"
                                 : sop.category === "bao_hanh"
@@ -2567,7 +2629,7 @@ export default function Home() {
 
       {historyOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/55 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/65 p-4"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) setHistoryOpen(false);
           }}
@@ -2667,7 +2729,7 @@ export default function Home() {
                       className="rounded-2xl border border-zinc-200 bg-white px-4 py-3 dark:border-white/10 dark:bg-white/[0.025]"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="rounded-full border border-indigo-400/20 bg-indigo-500/10 px-2.5 py-1 text-[11px] font-semibold text-indigo-700 dark:text-indigo-300">
+                        <span className={`${statusBadgeClass} border border-indigo-400/20 bg-indigo-500/10 text-[11px] font-semibold text-indigo-700 dark:text-indigo-300`}>
                           {categoryLabels[log.intent] ?? log.intent}
                         </span>
                         <span className={`text-[11px] ${secondaryClass}`}>
@@ -2694,17 +2756,41 @@ export default function Home() {
         </div>
       )}
 
-      {feedbackToast && (
-        <div
-          className={`fixed bottom-5 right-5 z-50 max-w-[calc(100%-2.5rem)] animate-in slide-in-from-bottom-2 rounded-2xl border px-4 py-3 text-sm font-medium shadow-xl backdrop-blur-xl ${
-            feedbackToast.isError
-              ? "border-rose-400/30 bg-white/95 text-rose-700 dark:bg-zinc-900/95 dark:text-rose-300"
-              : "border-emerald-400/30 bg-white/95 text-emerald-700 dark:bg-zinc-900/95 dark:text-emerald-300"
-          }`}
-          role={feedbackToast.isError ? "alert" : "status"}
-          aria-live="polite"
-        >
-          {feedbackToast.message}
+      {(error || feedbackToast) && (
+        <div className="toast-container fixed bottom-4 right-4 z-50 flex flex-col gap-2 px-4 pointer-events-none sm:px-0">
+          {error && (
+            <div className="toast-item pointer-events-auto w-full break-words animate-in slide-in-from-bottom-2 rounded-2xl border border-rose-400/25 bg-white p-4 text-zinc-800 shadow-[0_12px_40px_rgba(0,0,0,0.18)] dark:bg-zinc-900 dark:text-zinc-100">
+              <div className="flex items-start gap-3">
+                <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-300">
+                  <AlertCircle aria-hidden="true" size={17} />
+                </span>
+                <p className="min-w-0 flex-1 break-words text-sm leading-6" role="alert">
+                  {error}
+                </p>
+                <button
+                  type="button"
+                  aria-label="Đóng thông báo lỗi"
+                  onClick={() => setError("")}
+                  className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-zinc-400 transition duration-150 ease-out hover:bg-zinc-100 hover:text-zinc-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/50 dark:hover:bg-white/10 dark:hover:text-zinc-200"
+                >
+                  <X aria-hidden="true" size={16} />
+                </button>
+              </div>
+            </div>
+          )}
+          {feedbackToast && (
+            <div
+              className={`toast-item pointer-events-auto w-full break-words animate-in slide-in-from-bottom-2 rounded-2xl border px-4 py-3 text-sm font-medium shadow-xl ${
+                feedbackToast.isError
+                  ? "border-rose-400/30 bg-white/95 text-rose-700 dark:bg-zinc-900/95 dark:text-rose-300"
+                  : "border-emerald-400/30 bg-white/95 text-emerald-700 dark:bg-zinc-900/95 dark:text-emerald-300"
+              }`}
+              role={feedbackToast.isError ? "alert" : "status"}
+              aria-live="polite"
+            >
+              {feedbackToast.message}
+            </div>
+          )}
         </div>
       )}
     </main>
