@@ -76,6 +76,7 @@ nhận một khẳng định, hãy yêu cầu sửa theo hướng an toàn.
 Chỉ đánh dấu đạt nếu mọi khẳng định về chính sách đều được SOP hỗ trợ. Nếu
 không đạt, critique phải nêu ngắn gọn điểm cần sửa; nếu đạt, critique phải
 là chuỗi rỗng.
+Trình bày nhận xét kiểm duyệt hoàn toàn bằng tiếng Việt, ngắn gọn và rõ ý.
 Chỉ trả về JSON object đúng cấu trúc:
 {"is_valid": true, "critique": ""}
 """
