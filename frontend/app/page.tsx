@@ -503,6 +503,7 @@ export default function Home() {
   const analysisInProgress = useRef(false);
   const requestFinished = useRef(false);
   const resultsRef = useRef<HTMLElement | null>(null);
+  const responseDraftRef = useRef<HTMLTextAreaElement | null>(null);
 
   const loadAnalytics = useCallback(
     async (signal?: AbortSignal, showLoading = true) => {
@@ -776,6 +777,24 @@ export default function Home() {
     });
     return () => window.cancelAnimationFrame(frame);
   }, [result]);
+
+  useEffect(() => {
+    const textarea = responseDraftRef.current;
+    if (!textarea) return;
+
+    const resizeTextarea = () => {
+      if (window.matchMedia("(min-width: 1024px)").matches) {
+        textarea.style.height = "auto";
+        textarea.style.height = `${textarea.scrollHeight}px`;
+      } else {
+        textarea.style.height = "";
+      }
+    };
+
+    resizeTextarea();
+    window.addEventListener("resize", resizeTextarea);
+    return () => window.removeEventListener("resize", resizeTextarea);
+  }, [editedDraft, isLoading]);
 
   const acceptAnalysisResult = (payload: AnalyzeResult) => {
     setResult(payload);
@@ -1825,8 +1844,8 @@ export default function Home() {
                 </p>
               )}
 
-              <div className="result-workbench-grid grid grid-cols-1 items-stretch gap-x-5 gap-y-4 lg:grid-cols-12">
-              <div className="result-left-column flex h-auto min-h-0 flex-col gap-4 self-start">
+              <div className="result-workbench-grid grid grid-cols-1 items-stretch gap-x-5 gap-y-4 lg:grid-cols-12 lg:items-stretch">
+              <div className="result-left-column flex h-auto min-h-0 flex-col gap-4">
               <div className="result-overview grid h-auto min-h-0 w-full gap-3 self-start sm:grid-cols-3">
                 <article className={`${panelClass} relative overflow-hidden p-4`}>
                   <div
@@ -1940,18 +1959,18 @@ export default function Home() {
                 </article>
               </div>
 
-              <article className={`result-draft ${panelClass} relative flex flex-col overflow-visible`}>
+              <article className={`result-draft ${panelClass} relative flex flex-col overflow-visible lg:flex-1 lg:flex lg:flex-col`}>
                 <span aria-hidden="true" className="corner-bracket corner-top-left" />
                 <span aria-hidden="true" className="corner-bracket corner-top-right" />
                 <span aria-hidden="true" className="corner-bracket corner-bottom-left" />
                 <span aria-hidden="true" className="corner-bracket corner-bottom-right" />
                 <div className="flex flex-col gap-3 border-b border-zinc-200/80 bg-zinc-100/60 px-5 py-4 dark:border-white/10 dark:bg-white/[0.025] sm:flex-row sm:items-center sm:justify-between sm:px-6">
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex size-9 items-center justify-center rounded-xl border border-indigo-400/15 bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">
+                  <div className="flex items-center gap-3">
+                    <div className="flex shrink-0 w-9 h-9 aspect-square items-center justify-center rounded-xl border border-indigo-400/15 bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">
                       <MessageSquareText aria-hidden="true" size={17} />
                     </div>
                     <div>
-                      <h3 className={`text-sm font-semibold ${headingClass}`}>
+                      <h3 className={`whitespace-nowrap text-sm font-semibold ${headingClass}`}>
                         Dự thảo câu phản hồi
                       </h3>
                       <p className={`mt-0.5 text-[11px] ${secondaryClass}`}>
@@ -1959,7 +1978,7 @@ export default function Home() {
                       </p>
                     </div>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
+                  <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap">
                     <button
                       type="button"
                       onClick={() => void handleFeedback("like")}
@@ -2026,7 +2045,7 @@ export default function Home() {
                 <blockquote className="relative flex min-h-[210px] flex-1 flex-col overflow-visible px-5 py-5 sm:px-6">
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute left-5 top-3 z-0 select-none font-serif text-4xl leading-none text-blue-600/20 dark:text-sky-400/25 sm:left-6"
+                    className="pointer-events-none absolute left-5 top-3 z-0 select-none pl-1 font-serif text-4xl leading-none text-blue-600/20 dark:text-sky-400/25 sm:left-6"
                   >
                     “
                   </span>
@@ -2071,10 +2090,11 @@ export default function Home() {
                       </label>
                       <textarea
                         id="response-draft"
+                        ref={responseDraftRef}
                         value={editedDraft}
                         onChange={(event) => setEditedDraft(event.target.value)}
                         rows={5}
-                        className="relative min-h-[210px] w-full flex-1 resize-y whitespace-pre-line rounded-2xl border border-zinc-200/80 bg-slate-50/80 py-4 pl-10 pr-4 text-sm leading-7 text-zinc-700 outline-none transition duration-150 ease-out focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/20 dark:border-white/[0.06] dark:bg-black/20 dark:text-zinc-300 dark:focus:border-indigo-400"
+                        className="relative min-h-[210px] w-full flex-1 resize-none whitespace-pre-line rounded-2xl border border-zinc-200/80 bg-slate-50/80 py-4 pl-10 pr-4 text-sm leading-7 text-zinc-700 outline-none transition duration-150 ease-out focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/20 dark:border-white/[0.06] dark:bg-black/20 dark:text-zinc-300 dark:focus:border-indigo-400 lg:flex-1 lg:overflow-hidden"
                       />
                     </>
                   )}
