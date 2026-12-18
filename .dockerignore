@@ -1,11 +1,10 @@
 # Môi trường ảo Python và tệp được tạo tự động
 venv/
 .venv/
-.venv/
-backend/.venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.cache/
 
 # Git và thông tin bí mật trên máy
 .git/

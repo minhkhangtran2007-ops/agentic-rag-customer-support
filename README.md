@@ -1,173 +1,190 @@
-# Agentic RAG hỗ trợ Chăm sóc Khách hàng
+# Trợ Lý CSKH AI
 
-Hệ thống hỗ trợ nhân viên chăm sóc khách hàng (CSKH) phân tích phản hồi, tra cứu đơn hàng và SOP, sau đó đề xuất hướng xử lý cùng bản nháp trả lời. Nhân viên cần kiểm tra nội dung do hệ thống tạo trước khi gửi cho khách hàng.
+Trợ Lý CSKH AI hỗ trợ nhân viên phân tích phản hồi khách hàng, tra cứu đơn hàng và SOP, rồi đề xuất hướng xử lý cùng bản nháp trả lời. Nội dung do AI tạo cần được nhân viên rà soát trước khi gửi.
 
-## 1. Demo trực tuyến
+Giao diện trên nhánh `main` theo phong cách **Blueprint Workbench**: bố cục bàn làm việc, đường lưới và các chi tiết blueprint, hỗ trợ Light Mode và Dark Mode.
 
-- **Giao diện Web:** [Agentic RAG CSKH](https://agentic-rag-customer-support-rho.vercel.app) — Frontend trên Vercel.
-- **Tài liệu và kiểm thử API:** [Swagger UI](https://agentic-rag-customer-support-production.up.railway.app/docs) — Backend trên Railway.
+## Demo
 
-## 2. Kiến trúc và công nghệ
+- **Giao diện:** [Agentic RAG CSKH](https://agentic-rag-customer-support-rho.vercel.app) — Vercel.
+- **API và Swagger:** [Backend API](https://agentic-rag-customer-support-production.up.railway.app/docs) — Railway.
+
+## Kiến trúc và công nghệ
 
 ```mermaid
 flowchart LR
-    U[Nhân viên CSKH] --> FE[Next.js trên Vercel]
+    U[Nhân viên CSKH] --> FE[Next.js / React trên Vercel]
     FE -->|X-API-Key| API[FastAPI trên Railway]
-    API --> IC[Phân loại ý định]
-    IC --> OL[Tra cứu đơn hàng]
-    IC --> HS[Tìm kiếm SOP kết hợp]
-    HS -->|Gemini Embedding| DB[(Supabase PostgreSQL + pgvector)]
-    OL --> DG[Sinh đề xuất và bản nháp]
-    HS --> DG
-    DG --> SR[Kiểm duyệt an toàn]
-    SR --> API
+    API --> G[Guardrail và Supabase cache]
+    G --> C[Phân loại ý định bằng Groq]
+    C --> O[Tra cứu đơn hàng khi cần]
+    C --> R[Truy xuất SOP]
+    R --> E[Gemini Embedding]
+    E --> DB[(Supabase PostgreSQL / pgvector)]
+    O --> A[Đề xuất, dự thảo và Critic]
+    DB --> A
+    A --> API
     API --> FE
-    DG -->|LLM inference| GROQ[Groq API]
 ```
 
-Sau phân loại ý định, tra cứu đơn hàng và tìm kiếm SOP được thực hiện song song. Các bước tiếp theo tạo đề xuất/bản nháp và tự kiểm duyệt trước khi trả kết quả.
+Sau khi kiểm tra guardrail và cache, backend phân loại phản hồi. Tra cứu đơn hàng và truy xuất SOP có thể chạy song song; hệ thống sau đó tạo đề xuất, bản nháp và bước Critic trước khi trả kết quả.
 
 | Thành phần | Công nghệ / vai trò |
 |---|---|
-| Frontend | Next.js, React, TypeScript; triển khai trên Vercel |
-| Backend | FastAPI, Python; triển khai trên Railway |
-| Embedding | Google Gemini Embedding `gemini-embedding-001`, vector 768 chiều |
-| LLM inference | Groq API; các model ứng viên: `openai/gpt-oss-20b`, `openai/gpt-oss-120b`, `qwen/qwen3.8-27b` |
-| Cơ sở dữ liệu và tìm kiếm | Supabase PostgreSQL + pgvector; RPC `match_sop_hybrid` kết hợp tìm kiếm ngữ nghĩa và từ khóa bằng Reciprocal Rank Fusion (RRF) |
+| Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS 4 |
+| Backend | Python 3.12, FastAPI, Uvicorn |
+| Sinh nội dung | Groq API; danh sách model được cấu hình trong backend |
+| Embedding | Google Gemini `gemini-embedding-001`, vector 768 chiều |
+| Tìm kiếm và lưu trữ | Supabase PostgreSQL + pgvector; RPC `match_sop_hybrid` kết hợp ngữ nghĩa và từ khóa |
+| Triển khai | Frontend trên Vercel; Backend trên Railway, dùng `backend/Dockerfile` |
 
-### Luồng Agentic RAG
+## Tính năng chính
 
-1. `intent_classification` — phân loại ý định và nội dung phản hồi.
-2. `order_lookup` — tra cứu trạng thái đơn hàng khi cần.
-3. `hybrid_search` — tìm SOP liên quan bằng vector và từ khóa.
-4. `draft_generation` — sinh đề xuất xử lý và bản nháp phản hồi.
-5. `self_reflection` — kiểm tra an toàn, rà soát bản nháp.
+- Phân tích một phản hồi hoặc xử lý dữ liệu CSV theo lô.
+- Dùng `Ctrl + Enter` hoặc `Cmd + Enter` để chạy phân tích đơn lẻ; không kích hoạt khi đang focus một trường nhập khác hoặc khi modal đang mở.
+- Phân loại sự cố và mức độ khẩn cấp; tra cứu đơn hàng khi luồng xử lý cần thông tin này.
+- Tìm điều khoản SOP liên quan bằng Gemini Embedding và Supabase hybrid search.
+- Đề xuất hướng xử lý, tạo bản nháp phản hồi và tự kiểm duyệt Critic bằng tiếng Việt.
+- Lưu cache kết quả và nhật ký phân tích trên Supabase; hiển thị lịch sử và thống kê.
+- Quản lý SOP, sao chép/chỉnh sửa bản nháp và gửi đánh giá phản hồi.
+- Light Mode, Dark Mode và giao diện Blueprint Workbench.
 
-## 3. Tính năng
-
-- Phân loại phản hồi, nhận diện nhóm sự cố và mức độ ưu tiên.
-- Tra cứu đơn hàng theo yêu cầu và dữ liệu SOP có liên quan.
-- Đề xuất các bước xử lý cùng bản nháp phản hồi để nhân viên rà soát.
-- Hybrid cache giúp tái sử dụng kết quả phân tích.
-- Dashboard hiển thị nhóm sự cố, mức độ khẩn cấp, hướng xử lý, SOP và thống kê.
-- Cho phép chỉnh sửa, sao chép bản nháp và gửi đánh giá phản hồi.
-- Hỗ trợ giao diện sáng, tối và theo thiết lập hệ thống; có dữ liệu mẫu để chạy thử.
-
-## 4. Cấu trúc dự án
+## Cấu trúc repository
 
 ```text
-DoAnMonChinhThuc/
+.
+├── .github/workflows/ci.yml       # Kiểm tra cú pháp Python, lint/build frontend
 ├── backend/
 │   ├── Dockerfile
 │   ├── requirements.txt
 │   └── app/
-│       ├── agents/          # Phân loại ý định, tra cứu và tư vấn
-│       ├── api/             # Các endpoint FastAPI
-│       ├── core/            # Cấu hình, bảo mật và logging
-│       ├── rag/             # Truy xuất SOP
-│       └── services/        # LLM, Supabase, cache và audit
+│       ├── agents/                # Phân loại, tra cứu và tư vấn
+│       ├── api/                   # Endpoint phân tích, SOP, feedback, analytics
+│       ├── core/                  # Cấu hình, bảo mật và logging
+│       ├── rag/                   # Truy xuất SOP
+│       └── services/              # Groq, Supabase, cache và audit
 ├── data/
-│   ├── knowledge/           # Tài liệu SOP
-│   └── processed/           # Dữ liệu đánh giá mẫu
-├── database/                # SQL schema và migration Supabase
-├── evaluation/              # Bộ dữ liệu và công cụ đánh giá
+│   ├── knowledge/                 # Tài liệu SOP
+│   └── processed/                 # Dữ liệu mẫu
+├── database/                      # SQL schema cho Supabase
+├── evaluation/                    # Golden dataset và evaluator
 ├── frontend/
-│   ├── app/                 # Giao diện Next.js
+│   ├── app/                       # Trang và giao diện Next.js
 │   ├── Dockerfile
-│   └── package.json
+│   ├── package.json
+│   └── package-lock.json
 ├── scripts/
-│   └── ingest_sop_to_supabase.py
+│   └── ingest_sop_to_supabase.py  # Cập nhật embedding SOP hiện có
+├── .dockerignore
+├── .env.example
+├── .gitignore
 ├── docker-compose.yml
 └── README.md
 ```
 
-## 5. Cấu hình biến môi trường
+## Cấu hình môi trường
 
-Backend đọc `.env` tại thư mục gốc. Frontend cần `NEXT_PUBLIC_API_URL` và `NEXT_PUBLIC_API_KEY` khi chạy/deploy; khi chạy Next.js cục bộ, có thể đặt hai biến này trong `frontend/.env.local`.
+Backend đọc `.env` ở thư mục gốc. Tạo bản local từ mẫu:
 
-| Biến | Mô tả |
+```powershell
+Copy-Item .env.example .env
+```
+
+Trên macOS/Linux: `cp .env.example .env`. Điền các giá trị phù hợp; không commit `.env` hoặc khóa thật.
+
+| Biến | Mục đích |
 |---|---|
-| `GEMINI_API_KEY` | Google AI Studio API key, dùng cho `gemini-embedding-001` |
-| `EMBEDDING_DIMENSIONS` | Số chiều embedding; đặt `768` |
-| `GROQ_API_KEY` | API key dùng cho suy luận LLM |
-| `GROQ_MODEL_NAME` | Model mặc định tham khảo: `openai/gpt-oss-20b`. Backend hiện thử danh sách model ứng viên cố định theo thứ tự trong bảng Tech Stack; biến này không thay đổi thứ tự đó. |
-| `SUPABASE_URL` | URL của dự án Supabase |
-| `SUPABASE_KEY` | Secret / Service Role Key của Supabase |
-| `APP_API_KEY` | Khóa backend xác thực qua header `X-API-Key` |
-| `NEXT_PUBLIC_API_URL` | URL backend Railway, ví dụ `https://agentic-rag-customer-support-production.up.railway.app` |
-| `NEXT_PUBLIC_API_KEY` | Khóa gửi từ frontend; phải khớp `APP_API_KEY` |
+| `GROQ_API_KEY` | API key cho phân loại và sinh nội dung |
+| `GEMINI_API_KEY` | Google AI Studio API key cho embedding |
+| `EMBEDDING_DIMENSIONS` | Số chiều vector, hiện dùng `768` |
+| `SUPABASE_URL` | URL dự án Supabase |
+| `SUPABASE_KEY` | Khóa Supabase mà backend sử dụng |
+| `APP_API_KEY` | Backend xác thực request qua header `X-API-Key` |
+| `FRONTEND_URL` | Origin frontend, ví dụ `http://localhost:3000` |
+| `ALLOWED_ORIGINS` | Danh sách origin bổ sung, phân cách bằng dấu phẩy |
+| `PORT` | Cổng backend; mặc định local là `7860` |
 
-Mẫu `.env` tại thư mục gốc:
-
-```env
-GEMINI_API_KEY=your_google_ai_studio_api_key
-EMBEDDING_DIMENSIONS=768
-GROQ_API_KEY=your_groq_api_key
-GROQ_MODEL_NAME=openai/gpt-oss-20b
-SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_KEY=your_supabase_service_role_key
-APP_API_KEY=replace_with_a_long_random_key
-```
-
-Frontend production cần hai biến sau trong cấu hình deploy của Vercel. Khi chạy cục bộ, đặt chúng trong `frontend/.env.local`:
+Frontend cần các biến sau trong `frontend/.env.local` khi chạy local:
 
 ```env
-NEXT_PUBLIC_API_URL=http://localhost:8000
-NEXT_PUBLIC_API_KEY=replace_with_the_same_key_as_APP_API_KEY
+NEXT_PUBLIC_API_URL=http://localhost:7860
+NEXT_PUBLIC_API_KEY=replace_with_the_same_value_as_APP_API_KEY
 ```
 
-Không commit khóa thật vào repository. `NEXT_PUBLIC_API_KEY` được gửi từ trình duyệt nên có thể xem được ở phía client; đây là lớp bảo vệ API cơ bản, không thay thế xác thực/phân quyền người dùng.
+Frontend có fallback URL `http://localhost:8000`, còn backend trong repository mặc định chạy ở cổng `7860`; vì vậy cần đặt `NEXT_PUBLIC_API_URL` như trên khi chạy local và cấu hình URL Railway trên Vercel.
 
-## 6. Đồng bộ SOP và chạy thử
+`NEXT_PUBLIC_API_KEY` được gửi tới trình duyệt nên người dùng có thể xem được; không đặt secret quản trị hoặc khóa Supabase tại biến `NEXT_PUBLIC_*`. Khóa này không thay thế xác thực người dùng.
 
-### Đồng bộ embedding SOP
+## Chuẩn bị Supabase
 
-Đảm bảo đã cấu hình `GEMINI_API_KEY`, `SUPABASE_URL`, `SUPABASE_KEY` trong `.env`, áp dụng schema phù hợp (bao gồm `database/supabase_rag_v2.sql`) và đã có các dòng SOP trong bảng `sop_vectors`. Script dưới đây tạo lại embedding Gemini cho các SOP hiện có và cập nhật vector trên Supabase:
+Trước khi phân tích, áp dụng các SQL script trong `database/` vào dự án Supabase để tạo/cấu hình RAG/SOP, đơn hàng, analytics và feedback:
 
-```bash
+- `supabase_rag_v2.sql`
+- `supabase_orders.sql`
+- `supabase_analytics.sql`
+- `supabase_feedback_human_in_loop.sql`
+
+Backend cần quyền truy cập Supabase và các dòng SOP trong bảng vector.
+
+Để tính lại embedding cho các SOP **đã có** trong bảng `sop_vectors`:
+
+```powershell
 python scripts/ingest_sop_to_supabase.py
 ```
 
-### Chạy ứng dụng cục bộ
+Script này cập nhật embedding qua Gemini API; nó không nạp tài liệu SOP từ các tệp local vào bảng.
 
-Yêu cầu Python 3.12, Node.js LTS và npm. Khởi chạy backend và frontend ở hai terminal:
+## Chạy local
 
-```bash
-# Terminal 1 — tại thư mục gốc
+Cần Python 3.12, Node.js 22 và npm. Trước tiên cấu hình `.env` và Supabase như trên.
+
+### Backend
+
+Tại thư mục gốc, tạo và kích hoạt môi trường ảo, sau đó cài dependencies:
+
+```powershell
 python -m venv .venv
-source .venv/bin/activate
-pip install -r backend/requirements.txt
-uvicorn backend.app.main:app --reload --host 0.0.0.0 --port 8000
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r backend/requirements.txt
+uvicorn backend.app.main:app --reload --host 0.0.0.0 --port 7860
 ```
 
-```bash
-# Terminal 2
-cd frontend
-npm install
+Trên macOS/Linux, thay lệnh kích hoạt bằng `source .venv/bin/activate`.
+
+### Frontend
+
+Trong terminal khác:
+
+```powershell
+Set-Location frontend
+npm ci
 npm run dev
 ```
 
-Trước khi khởi chạy frontend, tạo `frontend/.env.local` theo mẫu phía trên và đặt `NEXT_PUBLIC_API_KEY` trùng `APP_API_KEY` trong `.env` gốc. Mở `http://localhost:3000`.
+Mở [http://localhost:3000](http://localhost:3000). Đảm bảo `NEXT_PUBLIC_API_KEY` khớp với `APP_API_KEY` và `NEXT_PUBLIC_API_URL` trỏ đến backend.
 
-Trên Windows PowerShell, có thể kích hoạt môi trường ảo bằng `.\.venv\Scripts\Activate.ps1`; nếu không, dùng `.\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt` để cài dependencies.
+### Chạy bằng Docker Compose
 
-### Gọi API phân tích
+Sau khi tạo `.env` và cấu hình các dịch vụ cần thiết, chạy tại thư mục gốc:
 
-Endpoint `POST /api/v1/analyze` yêu cầu header `X-API-Key` có giá trị khớp với `APP_API_KEY`:
-
-```bash
-curl -X POST "https://agentic-rag-customer-support-production.up.railway.app/api/v1/analyze" \
-  -H "Content-Type: application/json" \
-  -H "X-API-Key: your_app_api_key" \
-  -d '{"raw_review":"Đơn hàng đã quá ngày giao dự kiến nhưng chưa có cập nhật."}'
+```powershell
+docker compose up --build
 ```
 
-Ví dụ request JSON:
+Frontend sẽ phục vụ cổng `3000`, backend cổng `7860` theo cấu hình mặc định.
 
-```json
-{
-  "raw_review": "Đơn hàng đã quá ngày giao dự kiến nhưng chưa có cập nhật."
-}
+## Triển khai
+
+- **Vercel:** đặt Root Directory là `frontend`, cấu hình `NEXT_PUBLIC_API_URL` trỏ đến URL Railway và `NEXT_PUBLIC_API_KEY` khớp với `APP_API_KEY` của backend.
+- **Railway:** đặt Root Directory là `backend` để Railway dùng `backend/Dockerfile`. Cấu hình các biến backend ở trên; đặt `FRONTEND_URL` thành domain Vercel. Railway cung cấp `PORT` khi chạy production.
+- Nhánh hiện tại không có `vercel.json`, `railway.json` hoặc `Procfile`; các bước trên dùng cấu hình build/root directory của nền tảng và Dockerfile backend.
+
+## Kiểm tra
+
+Workflow GitHub Actions chạy kiểm tra cú pháp Python, ESLint và production build của frontend. Có thể chạy frontend checks local:
+
+```powershell
+Set-Location frontend
+npm run lint
+npm run build
 ```
-
-Backend cũng cung cấp Swagger UI tại `/docs`. Không gửi khóa thật trong ví dụ, issue hoặc log công khai.
