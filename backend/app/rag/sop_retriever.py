@@ -224,12 +224,3 @@ class AdvancedSOPRetriever:
         if norm > 0:
             float_values = [v / norm for v in float_values]
         return float_values
-
-
-def get_relevant_sop(query: str, k: int = MAX_SOP_RESULTS) -> list[str]:
-    """Giữ tương thích với nơi gọi cũ cần danh sách nội dung SOP dạng chuỗi."""
-    results = AdvancedSOPRetriever().retrieve_relevant_sop(
-        raw_review=query,
-        top_k=k,
-    )
-    return [result["content"] for result in results]

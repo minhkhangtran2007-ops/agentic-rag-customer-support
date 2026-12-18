@@ -14,10 +14,10 @@ class Settings(BaseSettings):
     """Tập hợp cấu hình dùng chung để các thành phần hệ thống thống nhất cách đọc biến môi trường."""
 
     GROQ_API_KEY: str = ""
+    GEMINI_API_KEY: str = ""
     APP_API_KEY: str = ""
     FRONTEND_URL: str | None = None
     ALLOWED_ORIGINS: str = ""
-    EMBEDDING_MODEL: str = "nomic-ai/nomic-embed-text-v1.5"
     EMBEDDING_DIMENSIONS: int = 768
     PORT: int = 7860
     SUPABASE_URL: str = DEFAULT_SUPABASE_URL
