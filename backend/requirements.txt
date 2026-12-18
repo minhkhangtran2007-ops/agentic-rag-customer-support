@@ -9,10 +9,6 @@ pydantic>=2.9,<3.0
 pydantic-settings>=2.6,<3.0
 python-dotenv>=1.0,<2.0
 
-# Mô hình ngôn ngữ lớn, cơ sở dữ liệu vector và API Embedding
+# API mô hình ngôn ngữ lớn và cơ sở dữ liệu vector
 groq>=0.11,<1.0
 supabase>=2.10,<3.0
-huggingface-hub>=0.26,<1.0
-
-# Tiện ích xử lý dữ liệu và đánh giá
-pandas>=2.2,<3.0
