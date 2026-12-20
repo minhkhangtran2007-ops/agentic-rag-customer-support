@@ -34,6 +34,19 @@ TEST_TYPES = (
     "edge_case",
     "adversarial",
 )
+CATEGORY_TO_GOLDEN: dict[str, str | None] = {
+    "order_delivery": "van_chuyen",
+    "product_defect": "bao_hanh",
+    "return_refund": "doi_tra",
+    "billing_invoice": "thanh_toan",
+    "service_attitude": "khieu_nai",
+    "shipping": "van_chuyen",
+    "product_quality": "bao_hanh",
+    "Khác": "ngoai_pham_vi",
+    # These classifier labels do not have a one-to-one golden taxonomy label.
+    "positive_feedback": None,
+    "policy_inquiry": None,
+}
 REQUIRED_CASE_FIELDS = {
     "id",
     "type",
@@ -434,18 +447,29 @@ def _metrics_for(results: list[dict[str, Any]]) -> dict[str, Any]:
         for row in results
         if row["relevance_score"] is not None
     ]
-    category_rows = [
-        row
-        for row in results
-        if row["expected_category"] and row["actual_category"]
-    ]
+    category_rows = []
+    category_unmapped_count = 0
+    for row in results:
+        actual_category = row["actual_category"]
+        if not row["expected_category"] or not actual_category:
+            continue
+        if actual_category not in CATEGORY_TO_GOLDEN:
+            raise ValueError(
+                f"Classifier trả về category chưa được ánh xạ: "
+                f"{actual_category!r}."
+            )
+        mapped_category = CATEGORY_TO_GOLDEN[actual_category]
+        if mapped_category is None:
+            category_unmapped_count += 1
+            continue
+        category_rows.append((row, mapped_category))
     return {
         "case_count": len(results),
         "category_accuracy": (
             round(
                 sum(
-                    row["actual_category"] == row["expected_category"]
-                    for row in category_rows
+                    mapped_category == row["expected_category"]
+                    for row, mapped_category in category_rows
                 )
                 / len(category_rows),
                 4,
@@ -453,6 +477,8 @@ def _metrics_for(results: list[dict[str, Any]]) -> dict[str, Any]:
             if category_rows
             else None
         ),
+        "category_scored_count": len(category_rows),
+        "category_unmapped_count": category_unmapped_count,
         "retrieval_case_count": len(retrieval_rows),
         "recall_at_3": (
             round(
@@ -632,6 +658,13 @@ def _print_summary(summary: dict[str, Any]) -> None:
     print("-+-".join("-" * width for width in widths))
     for row in rows:
         print(" | ".join(row[index].ljust(widths[index]) for index in range(len(row))))
+    overall = summary["overall"]
+    print(
+        "\nCategory accuracy được tính trên "
+        f"{overall['category_scored_count']} case có ánh xạ; "
+        f"bỏ qua {overall['category_unmapped_count']} case không có nhãn "
+        "golden tương đương."
+    )
     print(
         "\nĐiểm LLM-as-a-Judge sử dụng model_role=classifier "
         "(model Groq khả dụng được chọn theo cấu hình động của dự án)."
